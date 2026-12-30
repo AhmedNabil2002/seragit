@@ -1,132 +1,11 @@
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
-import { Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Cpu, Layers, Pause, Play, RotateCcw, ShieldCheck, Sparkles, Terminal } from 'lucide-react'
+import { Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Cpu, Layers, Pause, Play, RotateCcw, ShieldCheck, Plus, Terminal } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLocale } from './locale'
 import { projects } from './projects'
 import { Dialog, Label } from './Shared'
+import { Projector } from './Projector'
 import '../styles/hero.css'
-
-function Atmosphere() {
-  const canvas = useRef<HTMLCanvasElement>(null)
-  const pointer = useRef({ x: -999, y: -999, active: false })
-
-  useEffect(() => {
-    const el = canvas.current!
-    const ctx = el.getContext('2d')
-    if (!ctx) return
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-
-    const nodes = Array.from({ length: 78 }, (_, i) => ({
-      x: Math.random(),
-      y: Math.random(),
-      vx: (Math.random() - 0.5) * 0.00028,
-      vy: (Math.random() - 0.5) * 0.00028,
-      size: 0.9 + (i % 4) * 0.55,
-      phase: Math.random() * Math.PI * 2,
-    }))
-
-    let frame = 0
-    let visible = false
-
-    const draw = (time: number) => {
-      const { width, height } = el
-      const t = time * 0.001
-      ctx.clearRect(0, 0, width, height)
-
-      const px = pointer.current.x
-      const py = pointer.current.y
-      const hasMouse = pointer.current.active
-
-      const pts = nodes.map(n => {
-        n.x = (n.x + n.vx + 1) % 1
-        n.y = (n.y + n.vy + 1) % 1
-        let sx = n.x * width
-        let sy = n.y * height
-        if (hasMouse) {
-          const dx = sx - px
-          const dy = sy - py
-          const d = Math.hypot(dx, dy)
-          if (d < 190 && d > 1) {
-            const pull = (1 - d / 190) * 16
-            sx += (dx / d) * pull
-            sy += (dy / d) * pull
-          }
-        }
-        return { x: sx, y: sy, size: n.size, pulse: 0.35 + 0.35 * Math.sin(t * 1.6 + n.phase) }
-      })
-
-      // Connect nearby nodes into a live neural engineering mesh
-      ctx.lineWidth = 1
-      for (let i = 0; i < pts.length; i++) {
-        const a = pts[i]
-        for (let j = i + 1; j < pts.length; j++) {
-          const b = pts[j]
-          const dist = Math.hypot(a.x - b.x, a.y - b.y)
-          if (dist < 135) {
-            const alpha = (1 - dist / 135) * 0.16
-            ctx.strokeStyle = `rgba(49, 234, 210, ${alpha})`
-            ctx.beginPath()
-            ctx.moveTo(a.x, a.y)
-            ctx.lineTo(b.x, b.y)
-            ctx.stroke()
-          }
-        }
-        if (hasMouse) {
-          const md = Math.hypot(a.x - px, a.y - py)
-          if (md < 185) {
-            ctx.strokeStyle = `rgba(122, 255, 239, ${(1 - md / 185) * 0.42})`
-            ctx.beginPath()
-            ctx.moveTo(a.x, a.y)
-            ctx.lineTo(px, py)
-            ctx.stroke()
-          }
-        }
-      }
-
-      for (const p of pts) {
-        ctx.fillStyle = `rgba(188, 255, 250, ${p.pulse})`
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
-        ctx.fill()
-      }
-
-      frame = requestAnimationFrame(draw)
-    }
-
-    const refresh = () => {
-      cancelAnimationFrame(frame)
-      el.width = el.clientWidth
-      el.height = el.clientHeight
-      if (visible && !reduce.matches && !document.hidden) frame = requestAnimationFrame(draw)
-    }
-
-    const onMove = (e: globalThis.PointerEvent) => {
-      const rect = el.getBoundingClientRect()
-      pointer.current = { x: e.clientX - rect.left, y: e.clientY - rect.top, active: true }
-    }
-    const onLeave = () => { pointer.current.active = false }
-
-    const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refresh() })
-    observer.observe(el)
-    window.addEventListener('pointermove', onMove, { passive: true })
-    window.addEventListener('pointerleave', onLeave)
-    reduce.addEventListener('change', refresh)
-    document.addEventListener('visibilitychange', refresh)
-    window.addEventListener('resize', refresh)
-
-    return () => {
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerleave', onLeave)
-      reduce.removeEventListener('change', refresh)
-      document.removeEventListener('visibilitychange', refresh)
-      window.removeEventListener('resize', refresh)
-    }
-  }, [])
-
-  return <canvas className="sparks" ref={canvas} aria-hidden="true" />
-}
 
 const worlds = [
   {
@@ -289,66 +168,53 @@ function EngineeringPrism() {
 export function Hero() {
   const { lang, t } = useLocale()
   const [slide, setSlide] = useState(0)
-  const [playing, setPlaying] = useState(false)
+  const [overlay, show] = useState<'tech' | 'reel' | null>(null)
   const { key, hash } = useLocation()
   useEffect(() => { if (!hash) setSlide(0) }, [key, hash])
   const project = projects[slide - 1]
   const swipe = useRef([0, 0])
   const change = (offset: number) => {
     setSlide(i => (i + offset + 3) % 3)
-    // Compact layouts place the controls below the preview, out of sight of the title.
     if (window.scrollY > 80) window.scrollTo({ top: 0, behavior: 'instant' })
   }
+  const techLabel = t('Explore our technology', 'استكشف تقنياتنا')
 
-  return <section className="hero" aria-label={t('Highlights', 'أبرز الأعمال')}
+  return <section className={'hero' + (project ? ' project-slide' : '')} aria-label={t('Highlights', 'أبرز الأعمال')}
     onTouchStart={e => { swipe.current = [e.touches[0].clientX, e.touches[0].clientY] }}
     onTouchEnd={e => {
-      if (playing || e.touches.length) return
+      if (overlay || e.touches.length) return
       const delta = e.changedTouches[0].clientX - swipe.current[0]
       if (Math.abs(delta) > 65 && Math.abs(e.changedTouches[0].clientY - swipe.current[1]) < 40) change(delta < 0 ? 1 : -1)
     }}>
-    <div className={'scene' + (project ? ' scene-muted' : '')} aria-hidden="true">
-      <picture>
-        <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcSet="/seragit-glass.webp" />
-        <img src={lang === 'ar' ? '/seragit-glass.webp' : '/seragit-landscape.webp'} alt="" />
-      </picture>
-      <div className="glint" />
-      <Atmosphere />
-    </div>
     <div className="hero-frame wrap">
       <div className="hero-stage" aria-live="polite" key={slide}>
         <div className="hero-copy">
-          <Label>{project ? project.category[lang] : t('Since 2012 · Software & AI Engineering', 'منذ ٢٠١٢ · هندسة البرمجيات والذكاء الاصطناعي')}</Label>
+          <Label>{project ? project.category[lang] : t('Software & AI engineering', 'هندسة البرمجيات والذكاء الاصطناعي')}</Label>
           <h1>
-            <span>{project ? project.name[lang].split(' ').slice(0, -1).join(' ') : t('We engineer', 'نصنع برمجيات')}</span>
-            <span className="gradient">{project ? project.name[lang].split(' ').at(-1) : t('living systems.', 'تُغيّر الواقع.')}</span>
+            <span>{project ? project.name[lang].split(' ').slice(0, -1).join(' ') : t('Code that moves', 'برمجيات تحرّك')}</span>
+            <span className="gradient">{project ? project.name[lang].split(' ').at(-1) : t('the real world.', 'العالم من حولك.')}</span>
           </h1>
-          <p>{project ? project.intro[lang] : t('Your digital backbone for industrial transformation — combining custom enterprise software, predictive AI, cybersecurity, and high-craft web platforms.', 'أساسك الرقمي للتحول الصناعي — ندمج البرمجيات المؤسسية والذكاء الاصطناعي والأمن السيبراني والمنصات الرقمية في تجربة واحدة.')}</p>
+          <p>{project ? project.intro[lang] : t('From monitoring water stations to tracking freight and booking trips, we build software for the way your business works.', 'من مراقبة محطات المياه إلى تتبّع الشحنات وحجز الرحلات، نطوّر أنظمة ومنصات تناسب طريقة عملك.')}</p>
           <div className="hero-actions">
             <Link className="pill primary" to={project ? '/projects/' + project.id : '/services'}>
-              <Sparkles size={17} />
               {project ? t('View project', 'تفاصيل المشروع') : t('Explore services', 'استكشف خدماتنا')}
               <ArrowUpRight />
             </Link>
-            <button className="play" onClick={() => setPlaying(true)} aria-haspopup="dialog">
+            <button className="play" onClick={() => show('reel')} aria-haspopup="dialog">
               <span className="round"><Play fill="currentColor" strokeWidth={1.4} /></span>
               {t('Play showreel', 'شاهد العرض')}
             </button>
           </div>
-          {!project && (
-            <div className="hero-badges">
-              <span><strong dir="ltr">200+</strong> {t('Projects', 'مشروع')}</span>
-              <span><strong dir="ltr">150+</strong> {t('Clients', 'عميل')}</span>
-              <span><strong dir="ltr">10+</strong> {t('Years', 'سنوات خبرة')}</span>
-            </div>
-          )}
         </div>
         {project ? (
           <Link className="hero-browser" to={'/projects/' + project.id}>
             <img src={'/work/' + project.id + '.webp'} width={2160} height={1500} alt={project.alt[lang][0]} />
           </Link>
         ) : (
-          <EngineeringPrism />
+          <button className="projector-trigger" onClick={() => show('tech')} aria-haspopup="dialog" aria-label={techLabel}>
+            <Projector paused={overlay !== null} />
+            <span className="tech-cue"><Plus size={18}/><span>{techLabel}</span></span>
+          </button>
         )}
       </div>
       <div className="hero-controls">
@@ -360,7 +226,18 @@ export function Hero() {
         </div>
       </div>
     </div>
-    {playing && <Reel close={() => setPlaying(false)} />}
+    {overlay === 'reel' && <Reel close={() => show(null)} />}
+    {overlay === 'tech' && <Dialog className="tech-dialog" label={techLabel} onClose={() => show(null)}>
+      <Label>{t('Seragit · Since 2012', 'سيراجيت · منذ ٢٠١٢')}</Label>
+      <h2>{t('Inside our software', 'كيف تعمل أنظمتنا')}</h2>
+      <p>{t('Explore our industrial systems, predictive AI, cybersecurity and web platforms. Select a field or separate the layers to see how the components work together.', 'اكتشف الأنظمة الصناعية والذكاء الاصطناعي التنبؤي والأمن السيبراني والمنصات الرقمية. اختَر مجالًا أو افصل الطبقات لتشاهد مكوّنات النظام.')}</p>
+      <EngineeringPrism />
+      <div className="hero-badges">
+        <span><strong dir="ltr">200+</strong> {t('Projects', 'مشروع')}</span>
+        <span><strong dir="ltr">150+</strong> {t('Clients', 'عميل')}</span>
+        <span><strong dir="ltr">10+</strong> {t('Years', 'سنوات خبرة')}</span>
+      </div>
+    </Dialog>}
   </section>
 }
 

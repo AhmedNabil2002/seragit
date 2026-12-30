@@ -1,19 +1,79 @@
-.hero { position:relative; isolation:isolate; overflow:clip; background:#020507 }
-.hero-frame { position:relative; min-height:max(680px,100svh); display:grid; grid-template-columns:minmax(0,1fr); align-items:center; padding-block:clamp(116px,10vw,160px) clamp(98px,9vw,138px) }
-.scene,.scene picture,.scene::after,.sparks,.glint { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
-.scene { z-index:-1; overflow:hidden; transition:opacity .7s; animation:fade-in 1s ease }
-.scene img { max-width:none; width:100%; height:100%; object-fit:cover; object-position:75% 50%; animation:pan-in 1.7s var(--ease) }
-.scene::after { content:''; background:linear-gradient(90deg,#03070be0 0%,#02070bc2 32%,#02070b66 64%,#020507b5 100%),linear-gradient(180deg,#02080c88,transparent 25%,transparent 74%,#03060891 90%,#05090bf0) }
-.scene-muted { opacity:.17 }
-.glint { background:radial-gradient(ellipse at 72% 48%,#06fce638,transparent 36%); mix-blend-mode:screen; animation:glow 5s ease-in-out infinite alternate }
-.hero-stage { width:100%; display:flex; align-items:center; justify-content:space-between; gap:4% }
-.hero-copy { flex:0 0 47%; min-width:0 }
-.hero-copy .label { animation:up .7s var(--ease) both; font-size:clamp(11px,.86vw,15px); color:#61e8db; margin-bottom:clamp(20px,2vw,36px) }
-.hero-copy h1 { font-size:clamp(58px,min(6.45vw,11.2vh),124px); letter-spacing:-.056em; word-spacing:.026em; line-height:1.065; font-weight:600; margin-inline-start:-.055em }
-.hero-copy h1 span { display:block; width:max-content; padding:0 .06em .14em 0; margin-bottom:-.14em; animation:up .85s var(--ease) .05s both }
-.hero-copy h1 span + span { animation-delay:.13s }
-.hero-copy p { max-width:28em; color:#c8d4d8; font-size:clamp(16px,1.24vw,22px); line-height:1.68; margin:clamp(20px,2vw,36px) 0 0; letter-spacing:-.01em; animation:up .8s var(--ease) .2s both }
-.hero-actions { display:flex; white-space:nowrap; align-items:center; gap:clamp(18px,2vw,36px); margin-top:clamp(28px,2.8vw,48px); animation:up .8s var(--ease) .26s both }
+.hero { position:relative; isolation:isolate; overflow:clip; background:#020609 }
+.hero::before {
+  content:''; position:absolute; inset:0; z-index:-2; pointer-events:none;
+  background:radial-gradient(ellipse 32% 60% at 75% 47%,#003f48 2%,transparent 97%),radial-gradient(ellipse at 0 80%,#07212766,transparent 62%);
+}
+.hero::after {
+  content:''; pointer-events:none; position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(180deg,#020609 0%,transparent 18%,transparent 78%,#05090b 100%);
+}
+[dir=rtl] .hero::before { transform:scaleX(-1) }
+.hero-frame {
+  --art:min(56vw,max(103svh,52vw),1100px);
+  position:relative; min-height:max(670px,100svh,min(44vw,915px)); display:grid; grid-template-columns:minmax(0,1fr); align-items:center;
+  padding-block:clamp(130px,11vw,180px) clamp(115px,9vw,152px);
+}
+.hero-stage { display:flex; align-items:center; justify-content:space-between; gap:4% }
+.hero-copy { position:relative; z-index:1; width:56%; pointer-events:none }
+.hero-copy > * { pointer-events:auto; width:fit-content }
+.hero-copy .label { color:#7aeede; font-size:clamp(11px,.88vw,15px); margin-bottom:clamp(20px,2.1vw,40px); animation:up .55s var(--ease) both }
+.hero-copy h1 { font-size:min(5.6vw,10.8vh,108px); letter-spacing:-.055em; line-height:1.08; font-weight:650; margin-inline-start:-.055em; word-spacing:.07em }
+.hero-copy h1 span { display:block; width:max-content; padding:0 .08em .15em 0; margin-bottom:-.15em; animation:hero-line .85s var(--ease) both }
+.hero-copy h1 span + span { animation-delay:.1s }
+.hero-copy h1 .gradient { background-image:linear-gradient(108deg,#65ffdb 2%,#20e6c7 52%,#06badd 94%) }
+@keyframes hero-line {
+  from { opacity:0; transform:translateY(26px); clip-path:inset(0 0 92% 0) }
+  to { opacity:1; transform:none; clip-path:inset(-5% -5%) }
+}
+.hero-copy p { max-width:min(90%,27em); color:#b0c1c7; font-size:clamp(16px,1.31vw,24px); line-height:1.7; text-wrap:balance; margin:clamp(21px,2.05vw,40px) 0 0; animation:up .82s var(--ease) .18s both }
+.hero-actions { display:flex; white-space:nowrap; align-items:center; gap:clamp(21px,2.3vw,46px); margin-top:clamp(29px,2.85vw,58px); animation:up .83s var(--ease) .25s both }
+.hero-actions .primary { background:linear-gradient(120deg,#58f9df,#24e1cb); box-shadow:0 12px 42px -18px #1ef4df7a }
+.hero-actions .primary:hover { box-shadow:0 12px 46px -12px #1ef4df95 }
+[dir=rtl] .hero-copy h1 { font-size:min(5.35vw,10.3vh,104px); line-height:1.32; letter-spacing:-.012em; word-spacing:0; font-weight:680 }
+[dir=rtl] .hero-copy .label { font-size:clamp(12px,1.06vw,17px) }
+[dir=rtl] .hero-copy p { line-height:1.9; max-width:min(88%,26em) }
+[dir=rtl] .hero-actions .primary svg { transform:scaleX(-1) }
+[dir=rtl] .scroll-link { font-size:13px }
+.projector-trigger {
+  position:absolute; width:calc(var(--art)*.64); height:calc(var(--art)*.52);
+  inset-inline-end:calc(21% - var(--art)*.32); top:calc(50% - var(--art)*.336);
+  display:block; border-radius:50%; isolation:isolate; touch-action:pan-y pinch-zoom;
+}
+.projector {
+  display:block; position:absolute; width:var(--art); height:var(--art);
+  left:50%; top:calc(var(--art)*-.134); transform:translateX(-50%); pointer-events:none;
+  animation:projector-on 1.05s var(--ease) both;
+}
+.projector img,.projector canvas { display:block; position:absolute; inset:0; width:100%; height:100% }
+.projector img {
+  mask-image:linear-gradient(to right,transparent 0%,black 6%,black 97%,transparent 100%),
+    linear-gradient(transparent 0%,black 22%,black 78%,transparent 99%);
+  mask-composite:intersect;
+}
+[dir=rtl] .projector img { transform:scaleX(-1) }
+@keyframes projector-on { from { opacity:0; translate:0 16px } }
+.tech-cue {
+  position:absolute; top:13%; inset-inline-end:-4%; border-radius:50%; width:38px; height:38px;
+  display:grid; place-items:center; background:#01252dcc; border:1px solid #a9fff5a8; color:#a8fffa;
+  transition:color .3s,background .3s;
+}
+.tech-cue::after { content:''; position:absolute; inset:-1px; border-radius:inherit; border:1px solid #74fff0aa; animation:tech-ping 2.8s ease-out infinite }
+@keyframes tech-ping { 0% { opacity:0; transform:scale(1) } 16% {opacity:.86} 80%,100% {opacity:0; transform:scale(1.74)} }
+.tech-cue span {
+  position:absolute; bottom:calc(100% + 16px); inset-inline-end:0; color:#edffff;
+  font-size:13px; background:#04171e; padding:9px 15px; border:1px solid #9cf6ee40;
+  border-radius:10px; white-space:nowrap; transform:translateY(5px); opacity:0; transition:opacity .3s,transform .3s var(--ease);
+}
+.projector-trigger:is(:hover,:focus-visible) .tech-cue { background:#35e7d5; color:#02191e }
+.projector-trigger:is(:hover,:focus-visible) .tech-cue span { opacity:1; transform:none }
+.tech-dialog { width:min(740px,95vw); background:radial-gradient(ellipse at top,#102e36,transparent 65%),#040c10 }
+.tech-dialog .dialog-content { padding:clamp(20px,3vw,48px) }
+.tech-dialog .label { margin:0 0 14px }
+.tech-dialog h2 { font-size:clamp(30px,3vw,54px) }
+.tech-dialog p { margin:14px 0 24px; font-size:15px; line-height:1.6 }
+.project-slide .hero-copy { width:48% }
+.project-slide .hero-copy h1 { font-size:min(5.5vw,10vh,105px) }
+.project-slide::before { background:url('/seragit-landscape.webp') center/cover; opacity:.17 }
 .hero-badges { display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:clamp(26px,2.6vw,44px); padding-top:20px; border-top:1px solid var(--line); animation:up .85s var(--ease) .32s both }
 .hero-badges span { font-size:13px; color:var(--muted); display:flex; align-items:baseline; gap:7px }
 .hero-badges strong { font-size:clamp(18px,1.4vw,24px); font-weight:700; color:var(--accent) }
@@ -21,16 +81,16 @@
 .play .round { width:45px; height:45px; border-color:#cde5eb8c }
 .play svg { width:16px; height:16px; margin-left:2px }
 .play:hover .round { background:var(--accent); color:#032323; border-color:var(--accent); transform:scale(1.08) }
-.hero-controls { display:flex; align-items:center; justify-content:space-between; position:absolute; bottom:clamp(28px,4.5vh,72px); width:100% }
-.scroll-link { font-size:11px; font-weight:400; color:#c0cecf; letter-spacing:.13em; gap:14px }
-.scroll-link span { width:26px; height:40px; display:grid; place-items:center; border:1px solid #c4e0e084; border-radius:24px; color:var(--accent) }
+.hero-controls { display:flex; align-items:center; justify-content:space-between; position:absolute; inset-inline:0; z-index:2; bottom:clamp(25px,4.8vh,68px) }
+.scroll-link { font-size:11px; font-weight:400; color:#c3d0d4; letter-spacing:.13em; gap:14px }
+.scroll-link span { width:26px; height:40px; display:grid; place-items:center; border:1px solid #bafbf475; border-radius:24px; color:var(--accent) }
 .scroll-link svg { animation:bob 2.3s infinite ease-in-out }
 .scroll-link:hover { color:white }
 .switcher,.counter { display:flex; align-items:center; gap:12px }
-.switcher button { background-color:#06101149; backdrop-filter:blur(10px); border-color:#fff7 }
+.switcher button { background:#01141bb8; backdrop-filter:blur(10px); border-color:#d9ffff59 }
 .switcher button:hover { background-color:var(--accent); border-color:var(--accent) }
-.counter { margin-right:18px; gap:17px; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums }
-.counter span { color:#a0aeb2 }
+.counter { margin-right:18px; gap:17px; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums; text-shadow:0 1px 5px #000 }
+.counter span { color:#d0dee1 }
 .counter div { width:clamp(75px,8.2vw,136px); height:2px; background:#becacb52 }
 .counter i { display:block; width:33.333%; height:100%; background:var(--accent); transition:transform .6s var(--ease) }
 .hero-browser { display:block; width:47%; animation:up .8s var(--ease); padding:.55%; background:linear-gradient(145deg,#a9f6efae,#0e1417 48%,#7b999d); border-radius:2%/3%; box-shadow:0 32px 75px #0009 }
@@ -38,9 +98,8 @@
 
 /* 3D Interactive Engineering Prism Stage */
 .hero-prism-wrap {
-  width:49%; max-width:640px; min-width:0; display:grid; grid-template-columns:minmax(0,1fr); gap:18px;
-  container: prism / inline-size;
-  perspective:1300px; animation:up .85s var(--ease) .14s both;
+  width:100%; max-width:640px; margin:auto; min-width:0; display:grid; grid-template-columns:minmax(0,1fr); gap:18px;
+  container:prism / inline-size; perspective:1300px;
 }
 .prism-toolbar {
   position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:6px; white-space:nowrap;
@@ -91,8 +150,8 @@
 .layer-mid { transform:translateZ(18px); border-color:#31ead266; animation:up .35s var(--ease) }
 .layer-top { transform:translateZ(42px); display:flex; align-items:center; justify-content:space-between; gap:16px }
 
-.exploded .prism-scene { transform:rotateX(18deg) rotateY(-16deg) scale(.94) }
-.exploded .layer-base { transform:translateZ(-56px) translateY(-40px) }
+.exploded .prism-scene { transform:rotateX(20deg) rotateY(-3deg) scale(.92) }
+.exploded .layer-base { transform:translateZ(-56px) translateY(-36px) }
 .exploded .layer-mid { transform:translateZ(26px) }
 .exploded .layer-top { transform:translateZ(88px) translateY(16px) }
 
@@ -182,15 +241,8 @@
   .layer-head { font-size:9px }
 }
 
-[dir=rtl] .hero-copy h1 { font-size:min(6vw,10.6vh); line-height:1.35; letter-spacing:-.03em }
-[dir=rtl] .hero-copy .label { font-size:15px }
-[dir=rtl] .scene img { width:62%; object-fit:fill; position:absolute; left:-5%; top:50%; translate:0 -50%; height:min(55vw,100%); mask-image:linear-gradient(transparent,black 20%,black 78%,transparent),linear-gradient(90deg,black 65%,transparent 99%); mask-composite:intersect }
-[dir=rtl] .scene::after { background:linear-gradient(90deg,transparent 40%,#020507cc 60%),linear-gradient(transparent 70%,#020507 96%) }
-[dir=rtl] .scroll-link { font-size:13px }
-@keyframes glow { from { opacity:.18 } to { opacity:.95 } }
+
 @keyframes bob { 0%,100% { transform:translateY(-3px) } 50% { transform:translateY(4px) } }
-@keyframes fade-in { from { opacity:0 } }
-@keyframes pan-in { from { transform:scale(1.05) } }
 .reel { width:min(1100px,94vw,145svh); border-radius:16px; background:#020506 }
 .reel-stage { position:relative; aspect-ratio:16/9; overflow:hidden; background:radial-gradient(ellipse at 68% 32%,#0d5059,transparent 65%); container-type:inline-size }
 .reel-stage::before { content:''; position:absolute; inset:0; background:url('/seragit-landscape.webp') center/cover; opacity:.18 }
@@ -206,84 +258,73 @@
 .reel-controls { display:flex; gap:18px; align-items:center; padding:16px 22px; font-size:13px }
 .reel-controls input { min-width:0; flex:1; accent-color:var(--accent); cursor:pointer }
 .reel-controls button { display:flex }
-@media (min-aspect-ratio:2/1) {
-  .scene img { object-position:center 53% }
+
+@media(min-aspect-ratio:19/10) {
+  .projector img { mask-image:linear-gradient(to right,transparent,black 6%),linear-gradient(transparent,black 22%,black 72%,transparent 92%) }
 }
-@media (max-aspect-ratio:17/10) {
-  .scene img { object-fit:fill; width:110%; position:absolute; left:-7.5% }
+@media(min-width:2100px), (min-width:550px) and (max-width:860px), (min-width:550px) and (max-aspect-ratio:1/1) {
+  .projector img { mask-image:linear-gradient(to right,transparent,black 6%,black 82%,transparent 100%),linear-gradient(transparent,black 22%,black 77%,transparent 98%) }
 }
-@media (max-aspect-ratio:7/5) and (min-width:761px) {
-  .scene img { height:68vw; top:50%; translate:0 -50%; mask-image:linear-gradient(transparent,black 20%,black 80%,transparent) }
+@media(max-width:1100px) {
+  .hero-actions { gap:18px }
+  .hero-actions .pill.primary { min-height:50px; padding-inline:19px; gap:15px }
+  .hero-actions > * { font-size:14px }
+  .tech-cue { width:33px; height:33px }
 }
-@media (max-width:1080px) and (min-width:761px) {
-  .hero-copy h1 { font-size:6.4vw }
-  .hero-copy { flex-basis:47% }
-  .hero-prism-wrap { width:49% }
-  .hero-actions .pill.primary { padding:0 17px; min-height:49px; gap:10px }
-  .hero-actions>* { font-size:13px }
-  .hero-actions { gap:14px }
-  .hero-copy p { font-size:15px }
-  .hero-copy .label { font-size:10px }
-  .play { gap:7px } .play .round { width:36px; height:36px }
-}
-@media (max-width:860px), (max-aspect-ratio:1/1) {
-  .hero-frame { display:flex; flex-direction:column; align-items:stretch; justify-content:center; min-height:100svh; padding-block:max(102px,10vw) 94px }
-  .hero-stage { display:block }
-  .hero-copy { text-align:center }
-  .hero-copy .label { margin:0 auto 19px; justify-content:center; font-size:10px }
-  .hero-copy h1 { font-size:min(13vw,78px); margin:0; line-height:1.09 }
+@media(max-width:860px),(max-aspect-ratio:1/1) {
+  .hero-frame {
+    --art:min(109vw,61svh,685px);
+    min-height:100svh; display:flex; align-items:stretch; justify-content:center; flex-direction:column;
+    padding-block:max(98px,11vw) 76px;
+  }
+  .hero-stage { flex-direction:column; gap:0 }
+  .hero-copy,.project-slide .hero-copy { width:100%; display:grid; justify-items:center; text-align:center }
+  .hero-copy .label { font-size:10px; margin-bottom:15px }
+  .hero-copy h1,.project-slide .hero-copy h1 { font-size:min(10.4vw,74px); line-height:1.085; margin:0 }
   .hero-copy h1 span { margin-inline:auto }
-  .hero-copy p { font-size:clamp(15px,3.6vw,18px); margin:18px auto 0; line-height:1.6; text-wrap:balance }
-  .hero-actions { gap:16px; margin-top:25px; justify-content:center }
-  .hero-badges { justify-content:center; gap:8px clamp(12px,3.4vw,24px) }
-  .hero-badges span { font-size:clamp(11px,3.2vw,13px); gap:4px }
-  .hero-badges strong { font-size:clamp(15px,4.6vw,18px) }
-  .hero-actions .pill.primary { min-height:48px; padding:0 18px; gap:10px; font-size:13px }
-  .hero-actions .pill svg { width:18px }
-  .play { font-size:13px; gap:8px }
+  .hero-copy p,[dir=rtl] .hero-copy p { max-width:min(100%,32em); font-size:clamp(14px,3.55vw,18px); margin:15px auto 0; line-height:1.58 }
+  .hero-actions { gap:16px; margin-top:20px; justify-content:center }
+  .hero-actions .pill.primary { min-height:46px; padding:0 17px; gap:12px; font-size:13px }
+  .hero-actions .pill svg { width:17px }
+  .play { font-size:13px; gap:9px }
   .play .round,.switcher .round { width:39px; height:39px }
   .play svg { width:14px; height:14px }
-  .hero-controls { bottom:22px; inset-inline:0 }
-  .scroll-link { font-size:0; gap:0 }
+  .projector-trigger { position:relative; inset:auto; width:calc(var(--art)*.69); height:calc(var(--art)*.72); margin-top:14px }
+  .projector { top:calc(var(--art)*-.105) }
+  .tech-cue { top:15%; inset-inline-end:-2%; width:29px; height:29px }
+  .tech-cue span { font-size:12px; bottom:calc(100% + 8px) }
+  .hero::before { background:radial-gradient(ellipse at 50% 72%,#003e49,transparent 51%) }
+  .hero-controls { bottom:20px }
+  .scroll-link,[dir=rtl] .hero-controls .scroll-link { font-size:0; gap:0 }
   .scroll-link span { height:35px; width:23px }
   .counter { font-size:12px; gap:12px; margin-right:8px }
   .counter div { width:63px }
   .switcher { gap:8px }
-  .scene picture { top:auto; bottom:0; height:clamp(300px,78vw,560px) }
-  .scene img,[dir=rtl] .scene img {
-    position:absolute; width:125%; left:-16%; top:0; bottom:0; height:100%; translate:none;
-    object-fit:fill; object-position:50% 50%; mask-image:linear-gradient(transparent,black 20%,black 79%,transparent);
-  }
-  .scene::after,[dir=rtl] .scene::after { background:linear-gradient(transparent 75%,#020507bc) }
   .hero-browser { position:relative; width:min(100%,680px); margin:28px auto 0; padding:1.1% }
-  .hero-prism-wrap { width:100%; max-width:580px; margin:28px auto 0; gap:14px }
-  .prism-scene { transform:none }
-  .prism-layer { transform:none }
-  .exploded .prism-scene { transform:rotateX(12deg) rotateY(-8deg) scale(.94) }
+  [dir=rtl] .hero-copy h1 { font-size:min(9.5vw,66px); line-height:1.3 }
+  [dir=rtl] .hero-copy .label { font-size:12px }
+  [dir=rtl] .hero-copy p { line-height:1.78 }
+  .reel-controls { font-size:11px; padding:12px; gap:8px }
+  .tech-dialog .hero-prism-wrap { gap:12px }
+  .prism-scene {transform:none}
+  .prism-layer {transform:none}
+  .exploded .prism-scene { transform:rotateX(10deg) rotateY(-7deg) scale(.94) }
   .exploded .layer-base { transform:translateZ(-42px) translateY(-18px) }
   .exploded .layer-top { transform:translateZ(56px) translateY(10px) }
-  [dir=rtl] .hero-copy h1 { font-size:min(11vw,64px) }
-  [dir=rtl] .scroll-link { font-size:0 }
-  [dir=rtl] .hero-copy .label { font-size:12px }
-  .reel-controls { font-size:11px; padding:12px; gap:8px }
 }
-@media (max-width:420px) {
-  .hero-actions { gap:12px }
-  .hero-actions .pill.primary { padding:0 12px; gap:5px }
-  .play, .hero-actions .pill.primary { font-size:12px }
-  .play .round { width:34px; height:34px }
-  .hero-copy .label { font-size:9px }
+@media(max-width:400px) {
+  .hero-actions {gap:12px}
+  .hero-actions .pill.primary { padding:0 12px; gap:6px }
+  .play,.hero-actions .pill.primary {font-size:12px}
+  .play .round {width:34px; height:34px}
+  .hero-copy .label {font-size:9px}
+  .tech-dialog .hero-badges {gap:9px}
+  .tech-dialog .dialog-close {width:32px;height:32px}
+  .tech-dialog .label {font-size:10px}
 }
-@media (max-width:350px) {
-  .hero-actions .pill svg:first-child { display:none }
-  .hero-badges { gap:9px }
-  [dir=rtl] .hero-copy .label { font-size:10px }
-}
-@media (max-height:780px) and (min-width:861px) {
-  .hero-frame { padding-block:clamp(110px,9vw,150px) 96px }
-  .hero-actions,.hero-badges { margin-top:24px }
-  .hero-badges { padding-top:15px }
-  .hero-copy .label { margin-bottom:20px }
-  .hero-copy p { margin-top:20px }
-  .hero-controls { bottom:24px }
+@media(max-height:720px) and (min-width:861px) {
+  .hero-frame { padding-block:112px 90px }
+  .hero-actions {margin-top:24px}
+  .hero-copy .label {margin-bottom:16px}
+  .hero-copy p {margin-top:20px}
 }

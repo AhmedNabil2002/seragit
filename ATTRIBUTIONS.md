@@ -1,6 +1,6 @@
 # Credits
 
-The Seragit mark is based on the artwork supplied with the original site. The glass sculpture, full-length portraits and illustrated faces use OpenAI image generation. The team provided reference photos. The website animates those illustrations with original SVG artwork and CSS.
+The Seragit mark is based on the artwork supplied with the original site. The site renders the interactive 3D mark with Canvas. The robotic hand, glass sculpture, full-length portraits and illustrated faces use OpenAI image generation. The team provided reference photos. The website animates the illustrated characters with original SVG artwork and CSS.
 
 ON Jet Express and Doroub Travel screenshots show the supplied local builds. MED visuals, partner logos and news photographs come from the original Seragit project. Brand names and logos belong to their respective owners.
 

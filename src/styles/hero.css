@@ -1,0 +1,289 @@
+.hero { position:relative; isolation:isolate; overflow:clip; background:#020507 }
+.hero-frame { position:relative; min-height:max(680px,100svh); display:grid; grid-template-columns:minmax(0,1fr); align-items:center; padding-block:clamp(116px,10vw,160px) clamp(98px,9vw,138px) }
+.scene,.scene picture,.scene::after,.sparks,.glint { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.scene { z-index:-1; overflow:hidden; transition:opacity .7s; animation:fade-in 1s ease }
+.scene img { max-width:none; width:100%; height:100%; object-fit:cover; object-position:75% 50%; animation:pan-in 1.7s var(--ease) }
+.scene::after { content:''; background:linear-gradient(90deg,#03070be0 0%,#02070bc2 32%,#02070b66 64%,#020507b5 100%),linear-gradient(180deg,#02080c88,transparent 25%,transparent 74%,#03060891 90%,#05090bf0) }
+.scene-muted { opacity:.17 }
+.glint { background:radial-gradient(ellipse at 72% 48%,#06fce638,transparent 36%); mix-blend-mode:screen; animation:glow 5s ease-in-out infinite alternate }
+.hero-stage { width:100%; display:flex; align-items:center; justify-content:space-between; gap:4% }
+.hero-copy { flex:0 0 47%; min-width:0 }
+.hero-copy .label { animation:up .7s var(--ease) both; font-size:clamp(11px,.86vw,15px); color:#61e8db; margin-bottom:clamp(20px,2vw,36px) }
+.hero-copy h1 { font-size:clamp(58px,min(6.45vw,11.2vh),124px); letter-spacing:-.056em; word-spacing:.026em; line-height:1.065; font-weight:600; margin-inline-start:-.055em }
+.hero-copy h1 span { display:block; width:max-content; padding:0 .06em .14em 0; margin-bottom:-.14em; animation:up .85s var(--ease) .05s both }
+.hero-copy h1 span + span { animation-delay:.13s }
+.hero-copy p { max-width:28em; color:#c8d4d8; font-size:clamp(16px,1.24vw,22px); line-height:1.68; margin:clamp(20px,2vw,36px) 0 0; letter-spacing:-.01em; animation:up .8s var(--ease) .2s both }
+.hero-actions { display:flex; white-space:nowrap; align-items:center; gap:clamp(18px,2vw,36px); margin-top:clamp(28px,2.8vw,48px); animation:up .8s var(--ease) .26s both }
+.hero-badges { display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:clamp(26px,2.6vw,44px); padding-top:20px; border-top:1px solid var(--line); animation:up .85s var(--ease) .32s both }
+.hero-badges span { font-size:13px; color:var(--muted); display:flex; align-items:baseline; gap:7px }
+.hero-badges strong { font-size:clamp(18px,1.4vw,24px); font-weight:700; color:var(--accent) }
+
+.play .round { width:45px; height:45px; border-color:#cde5eb8c }
+.play svg { width:16px; height:16px; margin-left:2px }
+.play:hover .round { background:var(--accent); color:#032323; border-color:var(--accent); transform:scale(1.08) }
+.hero-controls { display:flex; align-items:center; justify-content:space-between; position:absolute; bottom:clamp(28px,4.5vh,72px); width:100% }
+.scroll-link { font-size:11px; font-weight:400; color:#c0cecf; letter-spacing:.13em; gap:14px }
+.scroll-link span { width:26px; height:40px; display:grid; place-items:center; border:1px solid #c4e0e084; border-radius:24px; color:var(--accent) }
+.scroll-link svg { animation:bob 2.3s infinite ease-in-out }
+.scroll-link:hover { color:white }
+.switcher,.counter { display:flex; align-items:center; gap:12px }
+.switcher button { background-color:#06101149; backdrop-filter:blur(10px); border-color:#fff7 }
+.switcher button:hover { background-color:var(--accent); border-color:var(--accent) }
+.counter { margin-right:18px; gap:17px; font-size:14px; font-weight:600; font-variant-numeric:tabular-nums }
+.counter span { color:#a0aeb2 }
+.counter div { width:clamp(75px,8.2vw,136px); height:2px; background:#becacb52 }
+.counter i { display:block; width:33.333%; height:100%; background:var(--accent); transition:transform .6s var(--ease) }
+.hero-browser { display:block; width:47%; animation:up .8s var(--ease); padding:.55%; background:linear-gradient(145deg,#a9f6efae,#0e1417 48%,#7b999d); border-radius:2%/3%; box-shadow:0 32px 75px #0009 }
+.hero-browser img { border-radius:1.5%/2%; width:100%; height:auto }
+
+/* 3D Interactive Engineering Prism Stage */
+.hero-prism-wrap {
+  width:49%; max-width:640px; min-width:0; display:grid; grid-template-columns:minmax(0,1fr); gap:18px;
+  container: prism / inline-size;
+  perspective:1300px; animation:up .85s var(--ease) .14s both;
+}
+.prism-toolbar {
+  position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:6px; white-space:nowrap;
+  padding:6px; border-radius:99px; border:1px solid #31ead238;
+  background:#071317d6; backdrop-filter:blur(14px);
+}
+.prism-tabs { display:flex; gap:4px }
+.prism-short { display:none }
+.prism-tabs button {
+  display:inline-flex; align-items:center; gap:6px; padding:8px 13px; min-height:36px; border-radius:99px;
+  font-size:12px; font-weight:600; color:var(--muted); transition:all .25s;
+}
+.prism-tabs button:hover { color:var(--fg) }
+.prism-tabs button[aria-pressed="true"] { background:var(--accent); color:#021614 }
+.prism-explode {
+  display:inline-flex; align-items:center; gap:6px; padding:8px 13px; min-height:36px; border-radius:99px;
+  border:1px solid #31ead255; color:var(--accent); font-size:12px; font-weight:650;
+  transition:all .25s;
+}
+.prism-explode:hover,.prism-explode.active { background:#11393d; border-color:var(--accent) }
+
+.prism-scene {
+  position:relative; min-height:385px; display:grid; grid-template-columns:minmax(0,1fr); gap:14px;
+  transform-style:preserve-3d;
+  transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-8deg));
+  transition:transform .35s var(--ease);
+}
+.prism-orbit {
+  position:absolute; inset:8% 4%; pointer-events:none; transform:translateZ(-40px);
+}
+.prism-orbit i {
+  position:absolute; inset:0; border-radius:50%; border:1px dashed #31ead238;
+  animation:prism-spin 22s linear infinite;
+}
+.prism-orbit i + i {
+  inset:14%; border-style:solid; border-color:#17b4e230; animation-direction:reverse; animation-duration:15s;
+}
+@keyframes prism-spin { to { transform:rotate(360deg) } }
+
+.prism-layer {
+  position:relative; border-radius:20px; border:1px solid #4bf2db3d;
+  background:linear-gradient(145deg,#0c1e24e8,#060c10f2);
+  backdrop-filter:blur(16px); padding:16px 20px;
+  box-shadow:0 24px 50px #000a,inset 0 1px 0 #84fcf026;
+  transition:transform .55s var(--ease),border-color .35s,box-shadow .55s;
+}
+.layer-base { transform:translateZ(-12px) }
+.layer-mid { transform:translateZ(18px); border-color:#31ead266; animation:up .35s var(--ease) }
+.layer-top { transform:translateZ(42px); display:flex; align-items:center; justify-content:space-between; gap:16px }
+
+.exploded .prism-scene { transform:rotateX(18deg) rotateY(-16deg) scale(.94) }
+.exploded .layer-base { transform:translateZ(-56px) translateY(-40px) }
+.exploded .layer-mid { transform:translateZ(26px) }
+.exploded .layer-top { transform:translateZ(88px) translateY(16px) }
+
+.layer-head {
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  font-family:ui-monospace,monospace; font-size:11px; color:var(--accent); margin-bottom:10px;
+}
+.layer-head span { display:inline-flex; align-items:center; gap:7px }
+.layer-head b {
+  font-size:10px; padding:2px 8px; border-radius:99px; border:1px solid #31ead255; color:#9df7ed;
+}
+.live-pill {
+  display:inline-flex; align-items:center; gap:6px; padding:2px 9px; border-radius:99px;
+  background:#0f3134; color:#5efae3; font-weight:700;
+}
+.live-pill i {
+  width:7px; height:7px; border-radius:50%; background:var(--accent);
+  box-shadow:0 0 10px var(--accent); animation:live-blink 1.2s ease-in-out infinite;
+}
+@keyframes live-blink { 50% { opacity:.3 } }
+
+.layer-nodes { display:grid; grid-template-columns:repeat(4,1fr); gap:8px }
+.layer-nodes span {
+  text-align:center; padding:7px 4px; border-radius:10px; background:#071216;
+  border:1px solid var(--line); font-size:11.5px; font-weight:600; color:#d2e2e6;
+}
+
+.layer-mid strong { display:block; font-size:clamp(18px,1.45vw,24px); line-height:1.3; margin-bottom:10px }
+.layer-mid code {
+  display:block; padding:10px 12px; border-radius:10px; background:#04080ad9;
+  border:1px solid var(--line); font-family:ui-monospace,monospace; font-size:12px;
+  color:#7cf7e8; overflow-wrap:anywhere; margin-bottom:12px;
+}
+.wave-bars { display:grid; grid-template-columns:repeat(8,1fr); align-items:end; gap:6px; height:40px }
+.wave-bars i {
+  display:block; height:var(--h); border-radius:6px 6px 2px 2px;
+  background:linear-gradient(180deg,var(--accent),#17b4e244);
+  animation:bar-pulse 1.8s ease-in-out var(--d) infinite alternate;
+}
+@keyframes bar-pulse { from { transform:scaleY(.65); opacity:.7 } to { transform:scaleY(1); opacity:1 } }
+
+.top-stats { display:flex; align-items:center; gap:clamp(18px,2.4vw,38px) }
+.top-stats > div { display:grid; gap:2px }
+.top-stats b { font-size:clamp(21px,4.6cqw,30px); font-weight:700; line-height:1.1; white-space:nowrap }
+.top-stats span { font-size:12px; color:var(--muted) }
+
+.prism-go {
+  display:inline-flex; align-items:center; gap:8px; padding:11px 16px; border-radius:99px;
+  background:var(--accent); color:#021614; font-size:13px; font-weight:700; white-space:nowrap;
+  transition:transform .3s var(--ease),background .3s;
+}
+.prism-go:hover { background:#91ffed; transform:translateY(-2px) }
+
+@container prism (max-width:570px) {
+  .prism-toolbar button { padding-inline:10px }
+  .prism-explode { flex-shrink:0; min-width:36px; justify-content:center }
+  .prism-explode span { display:none }
+  .prism-layer { padding:14px 16px }
+  .prism-go { padding-inline:12px }
+  .top-stats { gap:14px }
+}
+@container prism (max-width:470px) {
+  .prism-tabs button span { display:none }
+  .prism-tabs button .prism-short { display:inline }
+  .prism-tabs button { padding-inline:9px }
+  .layer-top { flex-direction:column; align-items:stretch; gap:14px }
+  .top-stats { justify-content:space-around; text-align:center }
+  .prism-go { justify-content:center; min-height:40px }
+  .layer-nodes span { font-size:11px; padding-inline:2px }
+}
+@container prism (max-width:380px) {
+  .prism-toolbar { padding:4px }
+  .prism-tabs { flex:1; gap:0; justify-content:space-between }
+  .prism-tabs button { padding-inline:7px; justify-content:center; flex:1 }
+  .prism-tabs svg { display:none }
+  .prism-layer { padding:13px; border-radius:16px }
+  .layer-nodes { grid-template-columns:repeat(2,1fr) }
+  .layer-head { font-size:10px; gap:5px }
+  .layer-head b { font-size:9px; padding-inline:5px }
+  .layer-head span { gap:4px }
+  .layer-mid code { padding-inline:8px; font-size:11px }
+  .layer-mid strong { font-size:16px }
+}
+@container prism (max-width:304px) {
+  .prism-toolbar button { padding-inline:5px; font-size:11px }
+  .layer-head svg { display:none }
+  .layer-head { font-size:9px }
+}
+
+[dir=rtl] .hero-copy h1 { font-size:min(6vw,10.6vh); line-height:1.35; letter-spacing:-.03em }
+[dir=rtl] .hero-copy .label { font-size:15px }
+[dir=rtl] .scene img { width:62%; object-fit:fill; position:absolute; left:-5%; top:50%; translate:0 -50%; height:min(55vw,100%); mask-image:linear-gradient(transparent,black 20%,black 78%,transparent),linear-gradient(90deg,black 65%,transparent 99%); mask-composite:intersect }
+[dir=rtl] .scene::after { background:linear-gradient(90deg,transparent 40%,#020507cc 60%),linear-gradient(transparent 70%,#020507 96%) }
+[dir=rtl] .scroll-link { font-size:13px }
+@keyframes glow { from { opacity:.18 } to { opacity:.95 } }
+@keyframes bob { 0%,100% { transform:translateY(-3px) } 50% { transform:translateY(4px) } }
+@keyframes fade-in { from { opacity:0 } }
+@keyframes pan-in { from { transform:scale(1.05) } }
+.reel { width:min(1100px,94vw,145svh); border-radius:16px; background:#020506 }
+.reel-stage { position:relative; aspect-ratio:16/9; overflow:hidden; background:radial-gradient(ellipse at 68% 32%,#0d5059,transparent 65%); container-type:inline-size }
+.reel-stage::before { content:''; position:absolute; inset:0; background:url('/seragit-landscape.webp') center/cover; opacity:.18 }
+.reel-frames { position:absolute; inset:0; perspective:1000px }
+.reel-frames img { width:66%; position:absolute; top:7%; right:5%; border-radius:1.2vw; transform:rotateY(-12deg) rotateZ(3deg) translateY(calc((1 - var(--time)) * 9%)); box-shadow:0 10px 70px #000c; transition:transform .1s linear; animation:up .6s var(--ease) }
+.reel-frames img+img { transform:rotateY(8deg) rotate(-4deg) translateX(clamp(0%,(0.54 - var(--time)) * 900%,180%)); top:10%; right:19%; background:#19445b; animation:none }
+.reel-brand,.reel-title { display:grid; position:absolute; inset:0; place-items:center; align-content:center; gap:1.8cqw; animation:up .85s var(--ease) }
+.reel-brand { background:#0009; transform:scale(calc(1 + var(--time)*.08)) }
+.reel-brand img { width:18cqw }
+.reel-brand strong,.reel-title strong { font-size:7cqw; letter-spacing:-.055em; line-height:1.1 }
+.reel-brand span,.reel-title .label { font-size:2cqw; color:var(--accent); margin:0 }
+.reel-title { text-align:start; place-items:start; align-content:end; padding:5%; background:linear-gradient(transparent 38%,#020507c9 76%,#020507f9) }
+.reel-controls { display:flex; gap:18px; align-items:center; padding:16px 22px; font-size:13px }
+.reel-controls input { min-width:0; flex:1; accent-color:var(--accent); cursor:pointer }
+.reel-controls button { display:flex }
+@media (min-aspect-ratio:2/1) {
+  .scene img { object-position:center 53% }
+}
+@media (max-aspect-ratio:17/10) {
+  .scene img { object-fit:fill; width:110%; position:absolute; left:-7.5% }
+}
+@media (max-aspect-ratio:7/5) and (min-width:761px) {
+  .scene img { height:68vw; top:50%; translate:0 -50%; mask-image:linear-gradient(transparent,black 20%,black 80%,transparent) }
+}
+@media (max-width:1080px) and (min-width:761px) {
+  .hero-copy h1 { font-size:6.4vw }
+  .hero-copy { flex-basis:47% }
+  .hero-prism-wrap { width:49% }
+  .hero-actions .pill.primary { padding:0 17px; min-height:49px; gap:10px }
+  .hero-actions>* { font-size:13px }
+  .hero-actions { gap:14px }
+  .hero-copy p { font-size:15px }
+  .hero-copy .label { font-size:10px }
+  .play { gap:7px } .play .round { width:36px; height:36px }
+}
+@media (max-width:860px), (max-aspect-ratio:1/1) {
+  .hero-frame { display:flex; flex-direction:column; align-items:stretch; justify-content:center; min-height:100svh; padding-block:max(102px,10vw) 94px }
+  .hero-stage { display:block }
+  .hero-copy { text-align:center }
+  .hero-copy .label { margin:0 auto 19px; justify-content:center; font-size:10px }
+  .hero-copy h1 { font-size:min(13vw,78px); margin:0; line-height:1.09 }
+  .hero-copy h1 span { margin-inline:auto }
+  .hero-copy p { font-size:clamp(15px,3.6vw,18px); margin:18px auto 0; line-height:1.6; text-wrap:balance }
+  .hero-actions { gap:16px; margin-top:25px; justify-content:center }
+  .hero-badges { justify-content:center; gap:8px clamp(12px,3.4vw,24px) }
+  .hero-badges span { font-size:clamp(11px,3.2vw,13px); gap:4px }
+  .hero-badges strong { font-size:clamp(15px,4.6vw,18px) }
+  .hero-actions .pill.primary { min-height:48px; padding:0 18px; gap:10px; font-size:13px }
+  .hero-actions .pill svg { width:18px }
+  .play { font-size:13px; gap:8px }
+  .play .round,.switcher .round { width:39px; height:39px }
+  .play svg { width:14px; height:14px }
+  .hero-controls { bottom:22px; inset-inline:0 }
+  .scroll-link { font-size:0; gap:0 }
+  .scroll-link span { height:35px; width:23px }
+  .counter { font-size:12px; gap:12px; margin-right:8px }
+  .counter div { width:63px }
+  .switcher { gap:8px }
+  .scene picture { top:auto; bottom:0; height:clamp(300px,78vw,560px) }
+  .scene img,[dir=rtl] .scene img {
+    position:absolute; width:125%; left:-16%; top:0; bottom:0; height:100%; translate:none;
+    object-fit:fill; object-position:50% 50%; mask-image:linear-gradient(transparent,black 20%,black 79%,transparent);
+  }
+  .scene::after,[dir=rtl] .scene::after { background:linear-gradient(transparent 75%,#020507bc) }
+  .hero-browser { position:relative; width:min(100%,680px); margin:28px auto 0; padding:1.1% }
+  .hero-prism-wrap { width:100%; max-width:580px; margin:28px auto 0; gap:14px }
+  .prism-scene { transform:none }
+  .prism-layer { transform:none }
+  .exploded .prism-scene { transform:rotateX(12deg) rotateY(-8deg) scale(.94) }
+  .exploded .layer-base { transform:translateZ(-42px) translateY(-18px) }
+  .exploded .layer-top { transform:translateZ(56px) translateY(10px) }
+  [dir=rtl] .hero-copy h1 { font-size:min(11vw,64px) }
+  [dir=rtl] .scroll-link { font-size:0 }
+  [dir=rtl] .hero-copy .label { font-size:12px }
+  .reel-controls { font-size:11px; padding:12px; gap:8px }
+}
+@media (max-width:420px) {
+  .hero-actions { gap:12px }
+  .hero-actions .pill.primary { padding:0 12px; gap:5px }
+  .play, .hero-actions .pill.primary { font-size:12px }
+  .play .round { width:34px; height:34px }
+  .hero-copy .label { font-size:9px }
+}
+@media (max-width:350px) {
+  .hero-actions .pill svg:first-child { display:none }
+  .hero-badges { gap:9px }
+  [dir=rtl] .hero-copy .label { font-size:10px }
+}
+@media (max-height:780px) and (min-width:861px) {
+  .hero-frame { padding-block:clamp(110px,9vw,150px) 96px }
+  .hero-actions,.hero-badges { margin-top:24px }
+  .hero-badges { padding-top:15px }
+  .hero-copy .label { margin-bottom:20px }
+  .hero-copy p { margin-top:20px }
+  .hero-controls { bottom:24px }
+}

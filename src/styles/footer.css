@@ -1,0 +1,165 @@
+#contact {
+  position:relative;
+  background:radial-gradient(ellipse 53% 68% at 17% 3%,#0e706423,transparent),var(--bg);
+  border-top:1px solid var(--line);
+}
+[dir=rtl] #contact { background:radial-gradient(ellipse 53% 68% at 83% 3%,#0e706423,transparent),var(--bg) }
+#contact::before {
+  content:"";
+  position:absolute;
+  inset-block-start:-1px;
+  inset-inline-start:0;
+  width:24%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  animation:contact-glint 12s var(--ease) infinite alternate;
+}
+@keyframes contact-glint { to { inset-inline-start:76% } }
+#contact .contact-main {
+  display:grid;
+  grid-template-columns:1fr 1.04fr;
+  align-items:center;
+  gap:6%;
+  padding-block-start:max(108px,8vw);
+}
+#contact .contact-direct {
+  display:grid;
+  justify-items:start;
+  gap:8px;
+  margin-top:clamp(27px,3vw,60px);
+}
+#contact .contact-direct a {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  min-height:36px;
+  font-size:clamp(17px,1.4vw,25px);
+  font-weight:550;
+  letter-spacing:-.02em;
+  transition:color .3s;
+}
+#contact .contact-direct svg { color:var(--accent) }
+#contact .contact-intro { margin-top:20px; max-width:42ch; font-size:clamp(15px,1.15vw,20px) }
+#contact .footer-brand { flex-shrink:0 }
+#contact .footer-brand p { max-width:28ch; margin-top:10px; font-size:13px }
+#contact .cairo-office .pill { max-width:100%; white-space:normal; padding-block:10px }
+#contact a:not(.pill):hover { color:var(--accent) }
+#contact .brief {
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(27px,2.3vw,45px) clamp(28px,2.6vw,46px);
+  border-top:1px solid var(--line);
+  padding-top:32px;
+}
+#contact .brief-rest {
+  position:absolute;
+  bottom:100%;
+  inset-inline-end:4%;
+  width:clamp(125px,15vw,210px);
+  aspect-ratio:355/180;
+  pointer-events:none;
+  animation:contact-rest .42s var(--ease);
+}
+#contact .resting-atef-svg { width:100%; height:100%; display:block; overflow:visible }
+@keyframes contact-rest { from { opacity:0; transform:translateY(-12px) } }
+#contact .brief-wide { grid-column:1/-1 }
+#contact .brief label { font-weight:600; font-size:15px; transition:color .3s }
+#contact .brief label:focus-within { color:var(--accent) }
+#contact .brief :is(input,textarea) {
+  display:block;
+  width:100%;
+  padding:13px 0;
+  border:0;
+  border-radius:0;
+  border-bottom:1px solid #bfdedf4a;
+  background:linear-gradient(var(--accent),var(--accent)) left bottom / 0 1px no-repeat;
+  color:var(--fg);
+  caret-color:var(--accent);
+  font-size:16px;
+  font-weight:450;
+  line-height:1.65;
+  transition:background-size .45s var(--ease),border-color .3s;
+}
+#contact .brief :is(input,textarea):focus { outline:none; background-size:100% 1px; border-color:var(--accent) }
+#contact .brief textarea { resize:vertical; min-height:92px }
+#contact .brief textarea::placeholder { color:var(--muted); opacity:1 }
+[dir=rtl] #contact .brief :is(input,textarea) { background-position:right bottom }
+[dir=rtl] #contact .brief input { text-align:right }
+#contact .brief-actions { display:flex; align-items:center; gap:clamp(22px,2.7vw,48px); flex-wrap:wrap }
+#contact #brief-help { margin-top:14px; font-size:14px; overflow-wrap:anywhere }
+#contact .cairo-office {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);
+  gap:6%;
+  align-items:center;
+  border-block:1px solid var(--line);
+  padding-block:clamp(60px,6.6vw,124px);
+}
+#contact .cairo-office address {
+  font-size:clamp(26px,3vw,54px);
+  font-weight:550;
+  font-style:normal;
+  letter-spacing:-.045em;
+  line-height:1.32;
+}
+[dir=rtl] #contact .cairo-office address { line-height:1.6; letter-spacing:0 }
+#contact .cairo-office address span { color:var(--muted) }
+#contact .office-info { display:grid; gap:8px; margin-block:28px 32px }
+#contact .office-info p { display:flex; align-items:center; gap:12px; font-size:clamp(15px,1.1vw,20px) }
+#contact .office-info svg { color:var(--accent) }
+#contact .office-map {
+  display:block;
+  width:100%;
+  height:clamp(365px,31vw,545px);
+  background:#0b171c;
+  border:1px solid var(--line);
+  border-radius:22px;
+  color-scheme:light;
+}
+#contact .contact-links {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px;
+  padding-block:clamp(32px,4vw,72px);
+  border-bottom:1px solid var(--line);
+}
+#contact .contact-links ul { display:flex; flex-wrap:wrap; gap:6px clamp(22px,2.4vw,52px) }
+#contact .contact-links li a { display:block; font-size:15px; padding-block:10px; color:var(--muted); transition:color .3s }
+#contact .contact-end { display:flex; align-items:center; gap:34px; padding-block:22px }
+#contact .contact-end small { color:var(--muted); margin-inline-end:auto }
+#contact .contact-end .text-action { font-size:14px; gap:8px }
+#contact .contact-end .text-action:last-child:hover svg { transform:translateY(-4px) }
+@media (max-width:950px) {
+  #contact .contact-main { gap:4% }
+  #contact .brief-actions { gap:20px }
+  #contact .contact-links { flex-wrap:wrap; gap:16px }
+  #contact .contact-links ul { order:1; flex-basis:100% }
+}
+@media (max-width:800px) {
+  #contact .contact-main { grid-template-columns:1fr; gap:100px; padding-block-start:72px }
+  #contact .contact-main h2 { font-size:clamp(36px,10.8vw,65px) }
+  #contact .contact-direct { display:flex; flex-wrap:wrap; gap:4px 26px; margin-top:22px }
+  #contact .contact-direct a { gap:11px; font-size:16px }
+  #contact .cairo-office { grid-template-columns:1fr; gap:36px }
+  #contact .cairo-office address { font-size:clamp(25px,6.9vw,40px) }
+  #contact .office-map { height:clamp(300px,70vw,415px); border-radius:16px }
+}
+@media (max-width:540px) {
+  #contact .brief { grid-template-columns:1fr; gap:24px }
+  #contact .brief :is(input,textarea) { padding-block:9px }
+  #contact .brief .pill { padding-inline:18px; min-height:50px; gap:10px }
+  #contact .brief-actions { gap:12px 20px }
+  #contact .brief-actions button { font-size:14px }
+  #contact .brief-actions .text-action { gap:7px }
+  #contact .contact-links { flex-direction:column; align-items:flex-start; gap:14px }
+  #contact .contact-links ul { order:0; display:grid; grid-template-columns:1fr 1fr; width:100% }
+  #contact .contact-end { flex-wrap:wrap; justify-content:space-between; padding-block:14px 22px; gap:12px }
+  #contact .contact-end small { order:1; flex-basis:100% }
+}
+@media (max-width:360px) {
+  #contact .brief .pill { padding-inline:14px; gap:6px }
+  #contact .brief-actions { column-gap:14px }
+  #contact .brief-actions button { font-size:13px }
+}

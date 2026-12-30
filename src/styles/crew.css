@@ -1,0 +1,225 @@
+/* Characters hang from the bottom edge of the navigation and scroll with
+   the opening scene. Reserve space for the whole arc, including both feet. */
+header { transition:background .35s, transform .65s cubic-bezier(.3,1.3,.4,1) }
+header.header-cracked { transform:rotate(1.3deg) translateY(3px); border-bottom-color:#ff6e6e88; background:#0a171df2 }
+[dir=rtl] header.header-cracked { transform:rotate(-1.3deg) translateY(3px) }
+.header-crack-mark { position:fixed; top:0; left:50%; transform:translateX(-50%); width:42px; height:78px; pointer-events:none; z-index:20; animation:crack-pop .25s ease-out both }
+@keyframes crack-pop { from { opacity:0; transform:translateX(-50%) scaleY(.2) } }
+.nav-hang {
+  --rider:clamp(122px,12vw,198px);
+  position:absolute; top:clamp(84px,7.5vw,124px); inset-inline-end:max(12vw,(100vw - 1420px)/2);
+  z-index:4; pointer-events:none; width:var(--rider); transform-origin:50% 0;
+  animation:swing-sway 4s ease-in-out infinite;
+}
+.nav-hang::before {
+  position:absolute; inset:0 -12% -14%; z-index:-1; content:'';
+  background:radial-gradient(ellipse at 50% 52%,#19958d33,transparent 66%);
+}
+.nav-hang-duo { width:calc(2.1 * var(--rider)); animation-duration:1.7s; inset-inline-end:max(10vw,(100vw - 1500px)/2) }
+.nav-hang-server { width:calc(1.55 * var(--rider)); animation-duration:6s }
+@keyframes swing-sway { 0%,100% { transform:rotate(-4deg) } 50% { transform:rotate(4deg) } }
+.swing-ropes { position:absolute; inset:0 4% 0; height:calc(var(--rider)*1.14 + 25px); display:flex; justify-content:space-between }
+.nav-hang-server .swing-ropes { height:100% }
+.swing-ropes .rope { width:2px; background:linear-gradient(#5a9b9c,#d1edea,#8aafc4); position:relative }
+.rope::before,.rope::after {
+  content:''; position:absolute; left:50%; top:-4px; transform:translateX(-50%); width:7px; height:7px;
+  border-radius:50%; background:#0b1c22; border:2px solid #73dacf; box-shadow:0 0 9px #31ead270;
+}
+.rope::after { top:auto; bottom:0; height:12px; border-radius:4px; background:#81b9bd }
+.swing-rig,.server-rig { position:relative; width:100%; padding-top:25px }
+.swing-riders { display:flex; align-items:end; justify-content:space-between; direction:ltr }
+.rider { position:relative; width:var(--rider) }
+.rider .char-svg,.server-unit .char-svg { filter:drop-shadow(0 1px .7px #a0e7ed88) drop-shadow(2px 11px 8px #0007) }
+.swing-plank {
+  position:absolute; z-index:-1; inset-inline:-2%; height:10px; top:calc(var(--rider)*1.115 + 25px); border-radius:4px;
+  border:1.5px solid #03141f; background:linear-gradient(175deg,#a5fff0 12%,#3bd0bc 30%,#1f796e 79%); box-shadow:0 8px 20px #0a777844;
+}
+.nav-hang-duo.fallen { animation:none }
+.nav-hang-duo.fallen::before { display:none }
+.nav-hang-duo.fallen .rope { height:32px; transform:rotate(-28deg); transform-origin:top; opacity:.55; transition:transform .35s }
+.nav-hang-duo.fallen .rope.right { transform:rotate(24deg) }
+.nav-hang-duo.fallen .swing-rig { animation:duo-drop 1.45s cubic-bezier(.55,.06,.75,.55) forwards }
+.nav-hang-duo.fallen .duo-plank { animation:snap-plank .8s ease-in forwards }
+@keyframes snap-plank { to {transform:rotate(-24deg) translateY(50px)} }
+@keyframes duo-drop { 0% { transform:translateY(0) } 24% { transform:translateY(45px) rotate(-9deg) } 100% { transform:translateY(105vh) rotate(18deg); opacity:0; visibility:hidden } }
+
+.server-unit { display:flex; align-items:end; direction:ltr; padding-inline-start:7% }
+.server-unit .char-svg { width:var(--rider); margin-left:-9% }
+.server-plank { top:calc(100% - 4px) }
+.server-rack {
+  width:39%; flex:none; padding:8% 3%; border-radius:9px;
+  background:linear-gradient(145deg,#24404b,#0b171e); border:2px solid #486e7e;
+  box-shadow:0 12px 26px #000b,inset 0 0 0 3px #09212d; display:grid; gap:6px;
+}
+.rack-row { height:calc(.19 * var(--rider)); border-radius:3px; background:#09141b; padding:0 8%; display:flex; align-items:center; gap:12% }
+.rack-row span { flex:1; height:50%; background:repeating-linear-gradient(0deg,#558396 0px 2px,transparent 2px 5px) }
+.led { width:5px; height:5px; border-radius:50%; display:block; background:#31ead2; box-shadow:0 0 6px #31ead2 }
+.led.pulse { animation:led-blink 1s infinite }
+.led.fix { animation:led-fix 2.4s ease-in-out infinite }
+@keyframes led-blink { 50% { opacity:.25 } }
+@keyframes led-fix { 0%,42% { background:#ff4d5a; box-shadow:0 0 8px #ff4d5a } }
+.nav-hang ~ main .page.news .section-top,.nav-hang ~ main .about h1 { max-width:68%; min-height:clamp(165px,14vw,220px) }
+.nav-hang ~ main .page.news .section-top { align-items:center; margin-bottom:clamp(68px,6.6vw,120px) }
+.nav-hang ~ main .creative-hero { display:block }
+.nav-hang ~ main .creative-hero > div:first-child { max-width:63% }
+.nav-hang ~ main .process-pulse-card { margin-top:40px }
+.nav-hang ~ main .services.page .service-list { margin-top:clamp(170px,16vw,250px) }
+.nav-hang ~ main .services.page .services-layout { align-items:start }
+@media(max-width:980px) {
+  .nav-hang { top:76px; inset-inline-end:10vw; --rider:118px }
+  .nav-hang-duo { inset-inline-end:6vw; --rider:108px }
+  .nav-hang ~ main .creative-hero > div:first-child { max-width:59% }
+}
+@media(min-width:701px) and (max-width:850px) {
+  .services.page .services-intro { max-width:53% }
+  .nav-hang ~ main .services.page .service-list { margin:0 }
+}
+@media(max-width:700px) {
+  .nav-hang { --rider:102px; top:70px; inset-inline-end:8vw }
+  .nav-hang-server { inset-inline-end:5vw; --rider:92px }
+  .nav-hang-duo { --rider:98px; inset-inline-end:10vw }
+  .nav-hang-duo ~ main .page { padding-top:283px }
+  .nav-hang-duo ~ main .creative-hero > div:first-child { max-width:none }
+  .nav-hang-solo ~ main .creative-hero > div:first-child { max-width:none }
+  .nav-hang-solo ~ main .creative-hero :is(h1,.label),.services.page :is(h1,.services-layout > div:first-child > .label) { max-width:57% }
+  .nav-hang ~ main .page.news .section-top,.nav-hang ~ main .about h1 { max-width:60%; min-height:148px; justify-content:center; align-items:start }
+  .nav-hang ~ main .page h1 { font-size:clamp(33px,7vw,46px) }
+  .nav-hang ~ main .services.page .service-list { margin:0 }
+  .nav-hang ~ main .services.page .services-intro { margin-top:54px }
+  .nav-hang ~ main .page { overflow-wrap:break-word }
+  .nav-hang ~ main .page.news .section-top { margin-bottom:30px }
+}
+@media(max-width:400px) {
+  .nav-hang-server { --rider:82px }
+  .nav-hang-solo { --rider:93px }
+  .nav-hang ~ main .page h1 { font-size:30px }
+}
+.comic-scream, .comic-thought, .comic-code-burst {
+  position:absolute; top:-22px; inset-inline-end:5%;
+  padding:4px 10px; border-radius:99px; font-weight:800; font-size:11px; white-space:nowrap;
+  box-shadow:0 6px 18px #0009; z-index:4;
+}
+.comic-scream {
+  background:#ff4b5c; color:#fff; border:2px solid #fff;
+  animation:scream-shake .16s linear infinite;
+}
+.comic-thought { background:#ffe566; color:#111; border:2px solid #fff; top:-32px; inset-inline-end:-34px }
+.comic-code-burst {
+  background:#071b1f; color:#31ead2; border:1px solid #31ead2;
+  font-family:ui-monospace,monospace; font-size:11px; top:-20px; inset-inline-start:-54px; inset-inline-end:auto;
+}
+@keyframes scream-shake {
+  0%,100% { transform:translate(0,0) rotate(-3deg) }
+  50% { transform:translate(2px,-2px) rotate(3deg) }
+}
+
+.crew-replay {
+  pointer-events:auto; position:absolute; top:14px; inset-inline-end:0;
+  width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+  background:#0a181ccc; border:1px solid #31ead266; color:var(--accent);
+  backdrop-filter:blur(6px); transition:transform .3s,background .3s;
+}
+.crew-replay:hover { background:var(--accent); color:#021614; transform:rotate(-45deg) }
+
+/* Projects Vite Red Error Overlay Stage */
+.error-stage {
+  position:fixed; inset:0; z-index:50; background:#4d535a; margin:0; border:0; width:100%; height:100%; max-width:none; max-height:none; border-radius:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0;
+  overflow:hidden;
+}
+.error-browser-bar {
+  position:fixed; top:0; inset-inline:0; height:44px; padding:0 18px;
+  background:#15181e; border-bottom:1px solid #ffffff1a;
+  display:flex; align-items:center; justify-content:space-between;
+  font-family:ui-monospace,monospace; font-size:12.5px; color:#9ba6b2;
+}
+.browser-dots { display:flex; gap:7px }
+.browser-dots i { width:10px; height:10px; border-radius:50%; background:#ff5f56; display:block }
+.browser-dots i:nth-child(2) { background:#ffbd2e }
+.browser-dots i:nth-child(3) { background:#27c93f }
+.error-skip {
+  padding:5px 14px; border-radius:99px; border:1px solid #ffffff30; color:#e6eef2; font-size:12px;
+  transition:background .25s,color .25s;
+}
+.error-skip:hover { background:var(--accent); color:#021614; border-color:transparent }
+
+.error-overlay-wrap {
+  position:relative; width:min(760px,94vw); margin-top:calc(44px + min(33svh,300px));
+}
+
+/* Atef perched on top of the red error bar on the side */
+.error-actor {
+  position:absolute; bottom:calc(100% - 4px); inset-inline-end:10%;
+  width:min(32vw,19svh,174px); z-index:3; pointer-events:none;
+}
+.error-actor .char-svg { width:100%; height:auto; overflow:visible }
+.char-bulb { position:absolute; width:31%; height:auto; left:76%; top:-3%; color:#fffacc; transform:rotate(12deg); animation:bulb-glow .55s ease-in-out infinite alternate }
+@keyframes bulb-glow { from { filter:drop-shadow(0 0 4px #ffe566) } to { filter:drop-shadow(0 0 18px #ffe566) } }
+
+.error-actor.phase-falling {
+  animation:atef-fall 1.35s cubic-bezier(.55,.06,.75,.55) forwards;
+}
+@keyframes atef-fall {
+  0% { transform:translateY(0) rotate(0deg) }
+  100% { transform:translateY(95vh) rotate(-24deg); opacity:0 }
+}
+
+.vite-card {
+  background:#181818; border-radius:10px; overflow:hidden;
+  box-shadow:0 28px 80px #000d; border:1px solid #2e2e2e;
+  transform-origin:center;
+}
+.vite-red-bar { height:6px; background:#ff5555 }
+.vite-body { padding:clamp(18px,2.4vw,30px); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:clamp(11px,1.05vw,13.5px); line-height:1.65; color:#d8dee4 }
+.vite-msg { color:#ff6b6b; font-weight:700; margin-bottom:14px }
+.vite-file { color:#f0c674; margin-bottom:10px }
+.vite-code {
+  margin:0 0 14px; padding:12px 14px; border-radius:6px; background:#111; color:#c8d0d8;
+  overflow-x:auto; font-size:12px; line-height:1.5;
+}
+.vite-trace { color:#88929b; font-size:11.5px; margin-bottom:14px }
+.vite-hint { color:#94a3b8; font-size:11.5px; border-top:1px solid #2b2b2b; padding-top:12px }
+.vite-progress { margin-top:14px; height:3px; border-radius:99px; background:#ffffff18; overflow:hidden }
+.vite-progress i { display:block; height:100%; width:0; background:linear-gradient(90deg,#ff5555,#31ead2); animation:vite-load 6.9s linear forwards }
+@keyframes vite-load { to { width:100% } }
+
+.vite-card.phase-stomp { animation:card-resist .55s ease-in-out infinite }
+@keyframes card-resist {
+  0%,70%,100% { transform:translateY(0) }
+  83% { transform:translateY(3px) rotate(.4deg) }
+}
+.vite-card.phase-falling {
+  animation:card-crash 1.35s cubic-bezier(.55,.06,.75,.55) forwards;
+}
+@keyframes card-crash {
+  0% { transform:translate(0,0) rotate(0deg) }
+  12% { transform:translate(-6px,4px) rotate(-2deg) }
+  24% { transform:translate(7px,-3px) rotate(2.5deg) }
+  100% { transform:translate(0,95vh) rotate(12deg); opacity:0 }
+}
+
+
+dialog.error-stage[open] { animation:none }
+.error-stage .vite-body p { font:inherit; line-height:1.42 }
+.error-stage .vite-msg { font-weight:700 }
+.error-stage .vite-file { text-decoration:underline; color:#76d8ce }
+.error-stage .vite-trace,.error-stage .vite-hint { font-size:.85em }
+.error-stage .vite-code { color:#f3c387; white-space:pre-wrap; overflow-wrap:anywhere }
+.error-stage .comic-thought,.error-stage .comic-code-burst,.error-stage .atef-scream { top:32%; inset-inline-start:auto; inset-inline-end:87% }
+.error-stage .comic-code-burst { font-size:clamp(9px,2vw,12px) }
+[dir=rtl] .error-actor.phase-idea .char-svg { transform:scaleX(-1) }
+[dir=rtl] .error-stage .char-bulb { left:-7%; transform:rotate(-12deg) }
+.error-stage .vite-body { padding:clamp(14px,2vw,28px); font-size:clamp(11px,1vw,14px) }
+@media(max-height:740px),(max-width:640px) {
+  .error-stage .vite-trace {display:none}
+  .error-stage .vite-body { line-height:1.3 }
+  .error-stage .vite-code { font-size:10px; padding:7px; margin-bottom:7px }
+  .error-actor { width:min(31vw,19svh) }
+}
+@media(max-height:500px) {
+  .error-stage .vite-code,.vite-hint {display:none}
+  .error-stage .vite-body p { margin-bottom:5px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .nav-hang-duo.fallen .swing-rig { display:none }
+}

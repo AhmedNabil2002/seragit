@@ -1,0 +1,151 @@
+/* Keep the outer edge free for the header illustration on the two index pages. */
+:is(#projects,.news).page .section-top { width:72%; min-height:130px; align-items:center }
+:is(#projects,.news).page .section-top h1 { text-wrap:balance }
+.work-art::after {
+  content:""; position:absolute; inset:-100% -40%; pointer-events:none;
+  background:linear-gradient(105deg,transparent 43%,#ffffff24 50%,transparent 57%);
+  transform:translateX(-72%); transition:transform 1.15s var(--ease)
+}
+.work-card:is(:hover,:focus-visible) .work-art::after { transform:translateX(72%) }
+.work-card .backdrop { transition:transform 1s var(--ease) }
+.work-card:is(:hover,:focus-visible) .backdrop { transform:scale(1.15) }
+.more-work { padding-block-start:clamp(40px,5vw,85px); border-top:1px solid var(--line) }
+.more-work h2 { font-size:clamp(32px,3.6vw,68px) }
+.more-work p { margin-block:20px }
+.more-work .med .work-art { aspect-ratio:1.4 }
+
+.archive > div.archive-filters { display:flex; flex-wrap:wrap; gap:10px; padding:0 0 30px; border:0 }
+.archive-filters button {
+  color:var(--muted); padding:10px 18px; font-weight:550; font-size:14px;
+  border-radius:40px; border:1px solid var(--line);
+  transition:background .3s,color .3s,border-color .3s
+}
+.archive-filters button:hover { border-color:var(--accent); color:var(--accent) }
+.archive-filters button[aria-pressed="true"] { background:var(--accent); color:#011310 }
+.archive ul { border-bottom:1px solid var(--line) }
+.archive li {
+  display:grid; grid-template-columns:33% 43% 18%; gap:3%; align-items:center;
+  border-top:1px solid var(--line); padding-block:clamp(24px,2.4vw,48px);
+  animation:up .4s var(--ease)
+}
+.archive li h3 { font-size:clamp(21px,1.85vw,36px) }
+.archive li p { font-size:clamp(15px,1.15vw,20px) }
+.archive li span { text-align:end; font-size:clamp(12px,1vw,16px); color:var(--accent) }
+
+/* Project galleries and case studies. */
+.case-top .text-action { margin-top:10px }
+button.case-picture { width:100%; cursor:zoom-in }
+.case-picture img { transition:transform .8s var(--ease) }
+.case-picture:is(:hover,:focus-visible) img { transform:scale(1.025) }
+.case-picture .round {
+  position:absolute; inset-inline-end:16px; bottom:16px; background:#061319d9;
+  color:white; border-color:#f6ffff40; backdrop-filter:blur(10px)
+}
+.case-picture:is(:hover,:focus-visible) .round { background:var(--accent); color:var(--bg) }
+.case-viewer { width:min(94vw,1450px); border-radius:14px }
+.case-viewer figure { background:#071014 }
+.case-viewer img { margin:auto; width:100%; height:min(69svh,64vw); object-fit:contain; animation:up .4s var(--ease) }
+.case-viewer figcaption {
+  display:flex; justify-content:space-between; align-items:center; gap:clamp(10px,2vw,28px);
+  padding:18px clamp(12px,2vw,28px); background:#050a0c; border-top:1px solid var(--line);
+  color:var(--muted); font-size:14px; line-height:1.5; text-align:center
+}
+.case-viewer bdi { color:var(--accent); margin-inline-end:15px; white-space:nowrap }
+[dir=rtl] .case-viewer figcaption svg { transform:scaleX(-1) }
+.med .case-images { display:grid; grid-template-columns:1fr 1fr; gap:2vw }
+.med-client { display:flex; align-items:center; gap:22px; margin-bottom:25px }
+.med-client img { width:clamp(70px,6vw,110px); border-radius:12px; background:white }
+.med-facts { margin:0; border-bottom:1px solid var(--line); font-size:clamp(15px,1.18vw,20px) }
+.med-facts > div { border-top:1px solid var(--line); display:flex; justify-content:space-between; gap:18px; padding-block:16px; line-height:1.5 }
+.med-facts dt { color:var(--muted) }
+.med-facts dd { margin:0; text-align:end; max-width:68% }
+.med-stats {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:28px;
+  padding-block:clamp(28px,3vw,64px); border-block:1px solid var(--line)
+}
+.med-stats li { display:grid; gap:14px; color:var(--muted); font-size:clamp(14px,1.08vw,20px) }
+.med-stats bdi { font-size:clamp(40px,4.6vw,84px); line-height:1.16; font-weight:600; letter-spacing:-.05em; justify-self:start }
+.med-delivery details { border-top:1px solid var(--line) }
+.med-delivery summary { display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; list-style:none; padding-block:22px; font-size:clamp(17px,1.6vw,26px) }
+.med-delivery summary::-webkit-details-marker { display:none }
+.med-delivery summary svg { transition:transform .3s var(--ease); color:var(--accent) }
+.med-delivery details[open] svg { transform:rotate(45deg) }
+.med-delivery details[open] p { padding-bottom:24px; animation:up .4s var(--ease) }
+
+/* The lead story opens the news index. The homepage uses the compact grid. */
+.news-copy { width:100% }
+.news.page .stories { display:block }
+.news.page .stories button {
+  width:100%; display:grid; grid-template-columns:18% minmax(0,1fr) auto; align-items:center;
+  gap:clamp(24px,4vw,80px); padding-block:clamp(24px,2.8vw,58px); border-bottom:1px solid var(--line)
+}
+.news.page .stories small { margin-block:0 12px; justify-content:flex-start; font-size:clamp(12px,1vw,16px); gap:12px; flex-wrap:wrap }
+.news.page small span { color:var(--accent) }
+.news.page small span::after { content:'/'; color:#738289; margin-inline-start:12px }
+.news.page strong { display:block; font-size:clamp(21px,2.15vw,42px); max-width:36ch; line-height:1.32; text-wrap:balance }
+.news.page .round svg { transition:color .3s }
+.news.page .stories button:is(:hover,:focus-visible) .round { background:var(--accent); transform:rotate(12deg) }
+.news.page .stories button:is(:hover,:focus-visible) .round svg { color:var(--bg) }
+.news.page .stories button:first-child {
+  grid-template-columns:50% 1fr; position:relative; padding-block:0 clamp(36px,5vw,88px)
+}
+.news.page .stories button:first-child .news-art { aspect-ratio:1.46; border-radius:20px }
+.news.page .stories button:first-child strong { font-size:clamp(26px,3vw,60px); line-height:1.2; letter-spacing:-.045em }
+.news.page .stories button:first-child .round {
+  position:absolute; top:20px; inset-inline-start:20px; background:#071418ce; border-color:#eaf7ff47; backdrop-filter:blur(8px)
+}
+.news.page .stories button:first-child:is(:hover,:focus-visible) .round { background:var(--accent) }
+.news-featured { display:block; margin-bottom:clamp(18px,2vw,36px); font-size:14px; color:var(--fg); font-weight:650 }
+.news-featured::before { content:""; display:inline-block; width:26px; height:2px; margin-inline-end:10px; background:var(--accent); vertical-align:middle }
+.news-standfirst { display:block; margin-top:18px; color:var(--muted); font-size:clamp(15px,1.18vw,20px); line-height:1.7 }
+[dir=rtl] .news.page .stories button strong { line-height:1.55; letter-spacing:0 }
+.newsletter { display:flex; justify-content:space-between; align-items:center; gap:25px; padding-top:clamp(54px,7vw,128px) }
+.newsletter h2 { font-size:clamp(31px,3.2vw,56px) }
+.newsletter p { margin-top:14px; max-width:49ch }
+.article .dialog-content { display:flow-root }
+.article .dialog-close { position:sticky; float:inline-end; margin-top:14px; margin-inline-end:14px; margin-bottom:-54px }
+.article h3 { font-size:22px; margin-top:32px; margin-bottom:16px; letter-spacing:-.025em }
+.article li { position:relative; padding-inline-start:21px; color:#d3dfe2; line-height:1.65; margin-bottom:10px }
+.article li::before { content:""; width:6px; height:6px; position:absolute; inset-inline-start:0; top:.65em; border-radius:50%; background:var(--accent) }
+.article-next {
+  display:grid; width:100%; grid-template-columns:1fr auto; align-items:center; gap:8px 24px;
+  text-align:start; font-weight:600; line-height:1.55; margin-top:36px; padding-top:24px; border-top:1px solid var(--line)
+}
+.article-next span { grid-column:1/-1; font-size:13px; color:var(--accent) }
+.article-next svg { color:var(--accent); transition:transform .35s var(--ease) }
+.article-next:hover svg { transform:translate(4px,-4px) }
+
+@media (max-width:950px) {
+  .news.page .stories button:first-child { grid-template-columns:48% 1fr }
+  .news.page .stories button:first-child .news-art { height:100%; aspect-ratio:auto }
+  .news.page .stories button:not(:first-child) .news-art { aspect-ratio:1.2 }
+  .archive li { grid-template-columns:34% 1fr }
+  .archive li span { display:none }
+}
+@media (max-width:700px) {
+  :is(#projects,.news).page .section-top { min-height:112px; width:67%; align-items:start }
+  :is(#projects,.news).page .section-top h1 { font-size:clamp(36px,9.8vw,54px) }
+  .archive > div.archive-filters { gap:8px; padding-bottom:20px }
+  .archive-filters button { font-size:12px; padding:10px 13px; min-height:40px }
+  .archive li { grid-template-columns:1fr; gap:10px }
+  .case-picture .round { width:36px; height:36px; bottom:9px; inset-inline-end:9px }
+  .case-picture .round svg { width:17px }
+  .case-viewer figcaption { font-size:12px; padding-block:12px }
+  .case-viewer bdi { display:block; margin:0 0 4px }
+  .med .case-images { grid-template-columns:1fr; gap:18px }
+  .med-stats { grid-template-columns:1fr 1fr }
+  .med-stats li { gap:8px }
+  .med-client { gap:16px }
+  .med-client h3 { font-size:22px }
+  .news.page .stories button { grid-template-columns:28% 1fr; gap:16px }
+  .news.page .stories button:not(:first-child) .news-art { aspect-ratio:.95; border-radius:10px }
+  .news.page .stories button:not(:first-child) .round { display:none }
+  .news.page .stories button:first-child { grid-template-columns:1fr; gap:22px }
+  .news.page .stories button:first-child .news-art { height:auto; aspect-ratio:1.5; border-radius:13px }
+  .news.page .stories button:first-child .round { top:12px; inset-inline-start:12px; width:39px; height:39px }
+  .news.page strong { font-size:17px; line-height:1.42 }
+  .news.page .stories small { gap:5px 8px; margin-bottom:8px; font-size:11px }
+  .news.page small span::after { display:none }
+  .news-featured { margin-bottom:12px }
+  .newsletter { flex-direction:column; align-items:start }
+}

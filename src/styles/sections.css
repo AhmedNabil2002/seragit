@@ -8,6 +8,10 @@
 .work-cards,.more-work,.case-text,.case-top,.services-layout,.about-text { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(25px,2.2vw,62px) }
 .work-art,.case-picture { display:grid; position:relative; isolation:isolate; place-items:center; border-radius:22px; overflow:hidden; background:linear-gradient(132deg,#745446,#c67841 60%,#722b10) }
 .work-art { aspect-ratio:1.24; perspective:1300px }
+.work-card { display:block }
+.project-website { flex-shrink:0; gap:8px; min-height:44px; color:var(--accent); white-space:nowrap }
+.project-website:hover { color:#bcfff6 }
+.work-cards .project-website { margin-top:5px }
 .doroub :is(.work-art,.case-picture) { background:linear-gradient(150deg,#aecce3,#6282b8,#1e3d83) }
 .med :is(.work-art,.case-picture) { background:linear-gradient(150deg,#c4e2ec,#629fbe,#183b50) }
 .backdrop { position:absolute; width:120%; height:120%; object-fit:cover; filter:blur(35px); opacity:.6; z-index:-1 }
@@ -27,6 +31,8 @@
 .case .return { margin-bottom:3vw }
 .case-top,.case-text,.about-text { align-items:end; gap:8%; margin-bottom:5vw }
 .case-top h1 { font-size:clamp(46px,5.4vw,108px) }
+.case-links { display:flex; align-items:center; flex-wrap:wrap; column-gap:24px }
+.case-links a { min-height:44px }
 .case-text,.about-text { margin-block:6vw; align-items:start }
 .case-text .tags { margin-block:30px }
 .case-picture { padding:5% }

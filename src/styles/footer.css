@@ -129,6 +129,13 @@
 #contact .contact-links li a { display:block; font-size:15px; padding-block:10px; color:var(--muted); transition:color .3s }
 #contact .contact-end { display:flex; align-items:center; gap:34px; padding-block:22px }
 #contact .contact-end small { color:var(--muted); margin-inline-end:auto }
+#contact .footer-facebook {
+  display:grid; place-items:center; width:44px; height:44px; border-radius:50%;
+  color:var(--bg); background:linear-gradient(135deg,#65ffdb,var(--accent) 48%,#06badd);
+  transition:transform .3s var(--ease),box-shadow .3s;
+}
+#contact .footer-facebook svg { stroke:none }
+#contact .footer-facebook:is(:hover,:focus-visible) { transform:translateY(-3px); box-shadow:0 5px 22px #31ead252 }
 #contact .contact-end .text-action { font-size:14px; gap:8px }
 #contact .contact-end .text-action:last-child:hover svg { transform:translateY(-4px) }
 @media (max-width:950px) {

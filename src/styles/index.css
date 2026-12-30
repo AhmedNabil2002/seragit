@@ -29,11 +29,11 @@ em { color:var(--accent); font-style:normal }
 .wrap { margin-inline:auto; width:min(100% - 2 * var(--gutter),1680px) }
 .block { padding-block:clamp(72px,8vw,160px) }
 section[id],footer[id] { scroll-margin-top:65px }
-.mono,.label,.scroll-link { font:550 12px/1.5 'Plus Jakarta Sans Variable',sans-serif; text-transform:uppercase; letter-spacing:.12em }
+.mono,.label { font:550 12px/1.5 'Plus Jakarta Sans Variable',sans-serif; text-transform:uppercase; letter-spacing:.12em }
 .label { display:flex; align-items:center; gap:14px; margin-bottom:22px; color:var(--accent) }
 .label i { display:inline-block; width:5px; height:13px; transform:skewX(-28deg); background:var(--accent); margin-inline:2px 17px; box-shadow:8px 0 #31ead29c,16px 0 #31ead24a }
 .gradient { background:linear-gradient(100deg,#59f5d6 0%,#1addcd 48%,#17b4e2); color:transparent; background-clip:text }
-.pill,.text-action,.play,.round,.scroll-link,.language { display:inline-flex; align-items:center; justify-content:center; gap:12px; font-weight:600; font-size:15px; transition:color .3s, background .3s,border-color .3s,transform .35s var(--ease) }
+.pill,.text-action,.play,.round,.language { display:inline-flex; align-items:center; justify-content:center; gap:12px; font-weight:600; font-size:15px; transition:color .3s, background .3s,border-color .3s,transform .35s var(--ease) }
 .pill,.round { border:1px solid #d5f1f655; border-radius:100px }
 .pill { padding:0 24px; min-height:50px; white-space:nowrap; gap:20px }
 .pill svg,.round svg { width:21px; height:21px }
@@ -71,9 +71,9 @@ dialog::backdrop { background:#010607c9; backdrop-filter:blur(13px) }
 dialog[open] { animation:up .36s var(--ease) }
 .dialog-content { position:relative }
 .dialog-close { position:absolute; z-index:3; top:14px; inset-inline-end:14px; width:40px; height:40px; background:#0b1014c7; backdrop-filter:blur(10px) }
-[dir=rtl] :is(.label,.scroll-link) { font-family:inherit; gap:12px }
+[dir=rtl] .label { font-family:inherit; gap:12px }
 [dir=rtl] .label i { margin-inline:17px 2px }
-[dir=rtl] :is(h1,h2,h3,.label,.scroll-link,.engineer-caption strong) { letter-spacing:0; line-height:1.4 }
+[dir=rtl] :is(h1,h2,h3,.label,.engineer-caption strong) { letter-spacing:0; line-height:1.4 }
 [dir=rtl] p { line-height:1.9 }
 @keyframes up { from { opacity:0; transform:translateY(23px) } to { opacity:1; transform:translateY(0) } }
 @media (prefers-reduced-motion:no-preference) {

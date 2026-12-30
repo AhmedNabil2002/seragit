@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Mail, Maximize2, Plus } from 'lucide-react'
-import { Label, Dialog } from './Shared'
+import { Label, Dialog, ProjectWebsite } from './Shared'
 import { useLocale } from './locale'
 import { archiveCategories, projectArchive, projects, type Project } from './projects'
 import { news } from './news'
@@ -13,16 +13,19 @@ import '../styles/archive.css'
 function ProjectCard({ project }: { project: Project }) {
   const { lang } = useLocale()
   const image = '/work/' + project.id + '.webp'
-  return <Link data-reveal to={'/projects/' + project.id} className={'work-card ' + project.id}>
-    <div className="work-art">
-      <img className="backdrop" src={image} loading="lazy" alt="" />
-      <img className="screenshot" src={image} loading="lazy" alt={project.alt[lang][0]} />
-    </div>
-    <div className="work-title">
-      <div><h3>{project.name[lang]}</h3><p>{project.category[lang]} <em> / </em> {project.product[lang]}</p></div>
-      <span className="round"><ArrowUpRight /></span>
-    </div>
-  </Link>
+  return <article data-reveal>
+    <Link to={'/projects/' + project.id} className={'work-card ' + project.id}>
+      <div className="work-art">
+        <img className="backdrop" src={image} loading="lazy" alt="" />
+        <img className="screenshot" src={image} loading="lazy" alt={project.alt[lang][0]} />
+      </div>
+      <div className="work-title">
+        <div><h3>{project.name[lang]}</h3><p>{project.category[lang]} <em> / </em> {project.product[lang]}</p></div>
+        <span className="round"><ArrowUpRight /></span>
+      </div>
+    </Link>
+    {project.id !== 'med' && <ProjectWebsite project={project} />}
+  </article>
 }
 
 function ProjectArchive() {
@@ -175,7 +178,12 @@ export function CaseStudy() {
       <div><Label>{project.category[lang]}</Label><h1>{project.name[lang]}</h1></div>
       <div>
         <p>{project.intro[lang]}</p>
-        {id === 'med' && <a className="text-action" href="https://med.mwri.gov.eg" target="_blank" rel="noreferrer">{t('Visit platform', 'زيارة المنصة')}<ArrowUpRight /></a>}
+        <div className="case-links">
+          <ProjectWebsite project={project} />
+          {'companySite' in project && <a href={project.companySite} target="_blank" rel="noopener noreferrer" className="text-action">
+            {t('Company website', 'موقع الشركة')} <ArrowUpRight size={17} />
+          </a>}
+        </div>
       </div>
     </div>
     {preview(0)}

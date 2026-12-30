@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { ArrowUp, ArrowUpRight, Check, Clock3, Copy, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Check, Clock3, Copy, Facebook, Mail, MapPin, Phone } from 'lucide-react'
 import { nav, useLocale } from './locale'
 import { Label, Logo } from './Shared'
 import { RestingAtef } from './Characters'
@@ -102,7 +102,7 @@ function CairoOffice() {
     <div>
       <Label>{t('Seragit HQ · Cairo', 'مقر سيراجيت · القاهرة')}</Label>
       <address id="office-title">
-        {t('3 Ismail El Kabany St', '٣ شارع إسماعيل القباني')}<br />
+        {t('5 Ismail El Kabany St', '٥ شارع إسماعيل القباني')}<br />
         <span>{t('Nasr City, Cairo', 'مدينة نصر، القاهرة')}</span>
       </address>
       <p className="contact-intro">{t('Visit our industrial digital solutions and software services hub for a cup of coffee and a chat about your next big project.',
@@ -117,7 +117,7 @@ function CairoOffice() {
     </div>
     <iframe className="office-map" title={t('Seragit office in Nasr City, Cairo', 'موقع مكتب سيراجيت في مدينة نصر، القاهرة')}
       loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen
-      src={`https://www.google.com/maps?q=${coordinates}&z=17&hl=${lang}&output=embed`} />
+      src={`https://www.google.com/maps?q=${coordinates}&t=m&z=17&hl=${lang}&output=embed`} />
   </section>
 }
 
@@ -152,8 +152,9 @@ export function Footer() {
       </div>
       <div className="contact-end">
         <small>© {new Date().getFullYear()} {t('Seragit. All rights reserved.', 'سيراجيت. جميع الحقوق محفوظة.')}</small>
-        <a className="text-action" href="https://www.facebook.com/profile.php?id=61574656877733" target="_blank" rel="noopener noreferrer">
-          {t('Facebook', 'فيسبوك')} <ArrowUpRight size={16} />
+        <a className="footer-facebook" href="https://www.facebook.com/profile.php?id=61574656877733" target="_blank" rel="noopener noreferrer"
+          aria-label={t('Seragit on Facebook', 'سيراجيت على فيسبوك')} title={t('Facebook', 'فيسبوك')}>
+          <Facebook aria-hidden="true" size={26} fill="currentColor" />
         </a>
         <Link className="text-action" to={pathname}>{t('Back to top', 'أعلى الصفحة')} <ArrowUp size={17} /></Link>
       </div>

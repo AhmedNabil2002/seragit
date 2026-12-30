@@ -1,6 +1,8 @@
 export const projects = [
   {
     id: 'onjet',
+    website: 'https://onjet.seragit.com/',
+    companySite: 'https://onjetexpress.com/',
     name: { en: 'ON Jet Express', ar: 'أون جيت إكسبريس' },
     category: { en: 'Transport & logistics', ar: 'النقل والخدمات اللوجستية' },
     product: { en: 'Bilingual website', ar: 'موقع ثنائي اللغة' },
@@ -27,6 +29,7 @@ export const projects = [
   },
   {
     id: 'doroub',
+    website: 'https://doroub.seragit.com/',
     name: { en: 'Doroub Travel', ar: 'دروب للسياحة' },
     category: { en: 'Religious tourism', ar: 'السياحة الدينية' },
     product: { en: 'Travel platform', ar: 'منصة رحلات' },
@@ -53,6 +56,7 @@ export const projects = [
   },
   {
     id: 'med',
+    website: 'https://med.mwri.gov.eg',
     name: { en: 'MED', ar: 'مصلحة الميكانيكا والكهرباء' },
     category: { en: 'Water infrastructure', ar: 'البنية التحتية للمياه' },
     product: { en: 'Asset management', ar: 'إدارة الأصول' },

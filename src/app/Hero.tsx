@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
-import { Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Cpu, Layers, Pause, Play, RotateCcw, ShieldCheck, Plus, Terminal } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { useEffect, useState, type CSSProperties, type PointerEvent } from 'react'
+import { Activity, ArrowUpRight, Cpu, Layers, Pause, Play, RotateCcw, ShieldCheck, Plus, Terminal } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useLocale } from './locale'
 import { projects } from './projects'
 import { Dialog, Label } from './Shared'
@@ -166,38 +166,23 @@ function EngineeringPrism() {
 }
 
 export function Hero() {
-  const { lang, t } = useLocale()
-  const [slide, setSlide] = useState(0)
+  const { t } = useLocale()
   const [overlay, show] = useState<'tech' | 'reel' | null>(null)
-  const { key, hash } = useLocation()
-  useEffect(() => { if (!hash) setSlide(0) }, [key, hash])
-  const project = projects[slide - 1]
-  const swipe = useRef([0, 0])
-  const change = (offset: number) => {
-    setSlide(i => (i + offset + 3) % 3)
-    if (window.scrollY > 80) window.scrollTo({ top: 0, behavior: 'instant' })
-  }
   const techLabel = t('Explore our technology', 'استكشف تقنياتنا')
 
-  return <section className={'hero' + (project ? ' project-slide' : '')} aria-label={t('Highlights', 'أبرز الأعمال')}
-    onTouchStart={e => { swipe.current = [e.touches[0].clientX, e.touches[0].clientY] }}
-    onTouchEnd={e => {
-      if (overlay || e.touches.length) return
-      const delta = e.changedTouches[0].clientX - swipe.current[0]
-      if (Math.abs(delta) > 65 && Math.abs(e.changedTouches[0].clientY - swipe.current[1]) < 40) change(delta < 0 ? 1 : -1)
-    }}>
+  return <section className="hero" aria-labelledby="hero-title">
     <div className="hero-frame wrap">
-      <div className="hero-stage" aria-live="polite" key={slide}>
+      <div className="hero-stage">
         <div className="hero-copy">
-          <Label>{project ? project.category[lang] : t('Software & AI engineering', 'هندسة البرمجيات والذكاء الاصطناعي')}</Label>
-          <h1>
-            <span>{project ? project.name[lang].split(' ').slice(0, -1).join(' ') : t('Code that moves', 'برمجيات تحرّك')}</span>
-            <span className="gradient">{project ? project.name[lang].split(' ').at(-1) : t('the real world.', 'العالم من حولك.')}</span>
+          <Label>{t('Software & AI engineering', 'هندسة البرمجيات والذكاء الاصطناعي')}</Label>
+          <h1 id="hero-title">
+            <span>{t('Code that moves', 'برمجيات تحرّك')}</span>
+            <span className="gradient">{t('the real world.', 'العالم من حولك.')}</span>
           </h1>
-          <p>{project ? project.intro[lang] : t('From monitoring water stations to tracking freight and booking trips, we build software for the way your business works.', 'من مراقبة محطات المياه إلى تتبّع الشحنات وحجز الرحلات، نطوّر أنظمة ومنصات تناسب طريقة عملك.')}</p>
+          <p>{t('From monitoring water stations to tracking freight and booking trips, we build software for the way your business works.', 'من مراقبة محطات المياه إلى تتبّع الشحنات وحجز الرحلات، نطوّر أنظمة ومنصات تناسب طريقة عملك.')}</p>
           <div className="hero-actions">
-            <Link className="pill primary" to={project ? '/projects/' + project.id : '/services'}>
-              {project ? t('View project', 'تفاصيل المشروع') : t('Explore services', 'استكشف خدماتنا')}
+            <Link className="pill primary" to="/services">
+              {t('Explore services', 'استكشف خدماتنا')}
               <ArrowUpRight />
             </Link>
             <button className="play" onClick={() => show('reel')} aria-haspopup="dialog">
@@ -206,24 +191,10 @@ export function Hero() {
             </button>
           </div>
         </div>
-        {project ? (
-          <Link className="hero-browser" to={'/projects/' + project.id}>
-            <img src={'/work/' + project.id + '.webp'} width={2160} height={1500} alt={project.alt[lang][0]} />
-          </Link>
-        ) : (
-          <button className="projector-trigger" onClick={() => show('tech')} aria-haspopup="dialog" aria-label={techLabel}>
-            <Projector paused={overlay !== null} />
-            <span className="tech-cue"><Plus size={18}/><span>{techLabel}</span></span>
-          </button>
-        )}
-      </div>
-      <div className="hero-controls">
-        <Link to="/#partners" className="scroll-link"><span><ArrowDown size={18} /></span>{t('Scroll to explore', 'مرّر للاستكشاف')}</Link>
-        <div className="switcher" dir="ltr">
-          <div className="counter">0{slide + 1}<div><i style={{ transform: 'translateX(' + slide * 100 + '%)' }} /></div><span>03</span></div>
-          <button className="round" onClick={() => change(-1)} aria-label={t('Previous slide', 'الشريحة السابقة')}><ArrowLeft /></button>
-          <button className="round" onClick={() => change(1)} aria-label={t('Next slide', 'الشريحة التالية')}><ArrowRight /></button>
-        </div>
+        <button className="projector-trigger" onClick={() => show('tech')} aria-haspopup="dialog" aria-label={techLabel}>
+          <Projector paused={overlay !== null} />
+          <span className="tech-cue"><Plus size={18}/><span>{techLabel}</span></span>
+        </button>
       </div>
     </div>
     {overlay === 'reel' && <Reel close={() => show(null)} />}
@@ -272,7 +243,12 @@ function Reel({ close }: { close: () => void }) {
           <img src={'/work/' + project.id + '.webp'} alt={project.alt[lang][0]} />
           <img src={'/work/' + project.id + '-detail.webp'} alt={project.alt[lang][1]} />
         </div>
-        <div className="reel-title"><Label>{project.category[lang]}</Label><strong>{project.name[lang]}</strong></div>
+        <div className="reel-title">
+          <Label>{project.category[lang]}</Label>
+          <a href={project.website} target="_blank" rel="noopener noreferrer" onFocus={() => pause(true)}>
+            <strong>{project.name[lang]}</strong> <ArrowUpRight aria-hidden="true" />
+          </a>
+        </div>
       </> : <div className="reel-brand">
         <img src="/mark.svg" alt="" /><strong>SERAGIT</strong>
         <span>{index === 0 ? t('Design. Code. Motion.', 'تصميم. برمجة. حركة.') : 'info@seragit.com'}</span>

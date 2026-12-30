@@ -3,6 +3,7 @@ import { BadgeCheck, Check, Cloud, CodeXml, Cpu, Grid2X2, Handshake, Headset, Li
 import { Label } from './Shared'
 import { useLocale } from './locale'
 import { engineers } from './engineers'
+import { projects } from './projects'
 import '../styles/company.css'
 
 // Use the marks on the original partners page. Some of its placeholder
@@ -31,11 +32,35 @@ const customers = [
 ] as const
 
 export function Partners() {
-  const { t } = useLocale()
+  const { lang, t } = useLocale()
   const [expanded, setExpanded] = useState(false)
+  const strip = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const element = strip.current!
+    const observer = new IntersectionObserver(([entry]) => {
+      element.dataset.visible = String(entry.isIntersecting)
+    })
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
+
   const marks = customers.map(([id, en, ar]) =>
-    <li key={id}><img src={new URL(`../assets/images/customer${id}.png`, import.meta.url).href}
-      width="260" height="260" alt={t(en, ar)} loading="lazy" /></li>)
+    <li key={id} className={[5, 20, 16].includes(id) ? 'wide-mark' : undefined}>
+      <img src={`/partners-color/${id}.png`} width="260" height="260" alt={t(en, ar)} loading="lazy" />
+    </li>)
+
+  function logoList(copy = false) {
+    return <ul aria-hidden={copy || undefined}>
+      {marks[0]}
+      {projects.filter(p => p.id !== 'med').map(p => <li key={p.id}>
+        <a className="partner-link" href={p.website} target="_blank" rel="noopener noreferrer"
+          tabIndex={copy ? -1 : undefined} title={t('Visit website', 'زيارة الموقع') + ' · ' + p.name[lang]}>
+          <img src={`/partners-color/${p.id}.webp`} alt={p.name[lang]} loading="lazy" />
+        </a>
+      </li>)}
+      {marks.slice(1)}
+    </ul>
+  }
 
   return <section className="clients wrap" id="partners">
     <div className="clients-heading" data-reveal>
@@ -53,10 +78,10 @@ export function Partners() {
         </button>
       </div>
     </div>
-    <div className={expanded ? 'client-grid' : 'client-marquee'} id="client-logos" dir="ltr">
+    <div ref={strip} className={expanded ? 'client-grid' : 'client-marquee'} id="client-logos" dir="ltr">
       <div>
-        <ul>{marks}</ul>
-        {!expanded && <ul aria-hidden="true">{marks}</ul>}
+        {logoList()}
+        {!expanded && logoList(true)}
       </div>
     </div>
   </section>

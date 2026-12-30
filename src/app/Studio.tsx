@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Pause, Play, RotateCcw, Terminal } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Person } from './Characters'
-import { Label } from './Shared'
+import { Label, ProjectWebsite } from './Shared'
 import { useLocale } from './locale'
 import { projects } from './projects'
 import '../styles/studio.css'
@@ -140,9 +140,10 @@ export function Studio() {
           </div>
         </div>
       </div>
-      <div className="studio-caption">
+      <div className="studio-caption" onFocus={() => setPaused(true)}>
         <strong>{current.name[lang]}</strong>
         <p>{current[lang]}</p>
+        {siteProject && <ProjectWebsite project={siteProject} />}
       </div>
       <div className="studio-timeline" role="group" aria-label={t('Story chapters', 'فصول القصة')}>
         {chapters.map((item, i) => <button className="studio-step" key={item.name.en} aria-current={i === step ? 'step' : undefined}

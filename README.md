@@ -25,6 +25,7 @@ The build runs TypeScript checks before generating `dist/`. Configure the host t
 - `src/app/engineers.ts` contains profiles in both languages. The technical lead stands in the center. The full-length portraits in `public/crew/` use a 2:3 aspect ratio. Original reference files are excluded from Git.
 - `src/app/Characters.tsx` animates the illustrated cast. Each transparent sheet under `public/cast/` has four expressions. The corresponding pixel boundaries in `src/app/frames.ts` keep the chin aligned with the collar.
 - `src/app/Studio.tsx` runs the homepage story at `/#story`. It starts with a short Hello World program. The next two chapters open the logistics and travel case studies.
+- `src/app/Services.tsx` connects five services to an illustrated map at `/#services` and `/services`. The buttons run local simulations. `src/app/ServiceArt.tsx` places traffic, water and building effects in the 1536 × 1024 coordinates of `public/cairo-night.webp`.
 - `src/app/PageCrew.tsx` runs the simulated error scene on `/projects` and the hanging characters on the other pages. Skip the intro with Escape or the onscreen button. The swing on `/solutions` drops after three seconds. Replay it with the circular arrow.
 - `src/app/projects.ts` and `public/work/` provide the project gallery, detail pages and silent showreel.
 - `src/app/news.ts` contains the bilingual news archive.

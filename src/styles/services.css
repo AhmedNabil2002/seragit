@@ -1,0 +1,152 @@
+.services {
+  position:relative; isolation:isolate; overflow:clip;
+  background:radial-gradient(ellipse at 62% 53%,#071b2c,transparent 62%),#03080d;
+}
+[dir=rtl] .services { background:radial-gradient(ellipse at 38% 53%,#071b2c,transparent 62%),#03080d }
+.services-layout {
+  display:grid; grid-template-columns:minmax(0,39fr) minmax(0,58fr);
+  grid-template-areas:"intro map" "panel map"; align-content:center; column-gap:3%;
+}
+.service-intro { grid-area:intro; align-self:end }
+.service-intro .label { margin-bottom:clamp(15px,1.6vw,28px) }
+.services .service-intro :is(h1,h2) {
+  font-size:clamp(40px,4.65vw,92px); letter-spacing:-.05em; word-spacing:.07em; line-height:1.13; font-weight:650;
+}
+[dir=rtl] .services .service-intro :is(h1,h2) { font-size:clamp(43px,4.6vw,88px); letter-spacing:-.015em; word-spacing:0; line-height:1.3 }
+.service-intro p,.service-text p { font-size:clamp(15px,1.15vw,20px); line-height:1.72; color:#a7babf }
+.service-intro p { margin-top:18px; max-width:40ch; text-wrap:pretty }
+[dir=rtl] .service-intro p,[dir=rtl] .service-text p { line-height:1.9 }
+.service-panel { grid-area:panel; min-width:0; align-self:start; padding-top:clamp(22px,2.5vw,48px) }
+.service-tabs { display:grid; grid-template-columns:repeat(5,1fr); border-bottom:1px solid #93bdce45 }
+.service-tabs button {
+  display:grid; position:relative; justify-items:center; gap:10px; padding:8px 0 17px;
+  font-size:clamp(12px,.94vw,16px); color:#9aafb7; font-weight:550; transition:color .25s;
+}
+.service-tabs button::after {
+  content:''; position:absolute; inset:auto 0 -1px; height:2px; background:var(--accent);
+  transform:scaleX(0); box-shadow:0 -4px 24px #21ddc6aa; transition:transform .32s var(--ease);
+}
+.service-tabs button:is(:hover,[aria-selected=true]) { color:var(--accent) }
+.service-tabs button[aria-selected=true]::after { transform:scaleX(1) }
+.service-tabs button svg { width:clamp(22px,1.9vw,32px); height:auto; transition:transform .35s var(--ease) }
+.service-tabs button:hover svg { transform:translateY(-3px) }
+.service-detail { padding-top:clamp(20px,2vw,36px) }
+.service-text { animation:up .43s var(--ease) }
+.service-text h3 { font-size:clamp(25px,2vw,38px); margin-bottom:12px; letter-spacing:-.035em }
+.service-text p { text-wrap:pretty }
+.service-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px clamp(18px,2.2vw,44px); margin-top:clamp(24px,2.4vw,44px) }
+.service-actions .pill { padding-inline:23px; min-height:50px; gap:11px; font-size:clamp(14px,1.03vw,18px) }
+.service-actions .pill svg { width:17px; height:17px; stroke-width:2; transform:none }
+.service-actions .text-action { font-size:clamp(14px,1.03vw,18px); white-space:nowrap; min-height:44px; gap:9px }
+[dir=rtl] .service-actions .text-action svg { transform:scaleX(-1) }
+.city-scene {
+  grid-area:map; position:relative; align-self:center; margin-inline:0 -10%;
+  min-width:0; font-size:15px;
+}
+.services.page .city-scene { margin-top:clamp(128px,10vw,180px) }
+.services.page { padding-bottom:clamp(60px,5vw,90px) }
+@media(min-width:1101px) {
+  .services.page { padding-top:clamp(128px,10.8vw,205px) }
+}
+.city-map { position:relative; width:100%; aspect-ratio:3/2; isolation:isolate }
+.city-map img,.city-map canvas { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+.city-map img {
+  mask-image:radial-gradient(ellipse 64% 65%,black 65%,transparent 99%),linear-gradient(to right,transparent,black 7% 92%,transparent),linear-gradient(transparent,black 8% 88%,transparent);
+  mask-composite:intersect;
+}
+.city-map canvas { mask-image:linear-gradient(transparent,black 6% 93%,transparent) }
+.city-pin {
+  --pin:clamp(38px,3.25vw,62px); position:absolute; display:grid; place-items:center;
+  width:max(44px,var(--pin)); height:max(44px,var(--pin));
+  transform:translate(-50%,-50%); border-radius:50%; color:#c3fff7;
+}
+.city-pin::before {
+  content:''; position:absolute; width:2px; height:100%; top:50%; left:calc(50% - 1px);
+  background:linear-gradient(currentColor,transparent); box-shadow:0 0 10px #27f9e6aa; pointer-events:none;
+}
+.city-pin::after {
+  content:''; position:absolute; width:7px; height:7px; top:135%; border-radius:50%; background:currentColor;
+  box-shadow:0 0 6px 2px #1dfae0,0 0 18px 3px #02c5ba; pointer-events:none;
+}
+.city-pin span {
+  width:var(--pin); aspect-ratio:1; position:relative; display:grid; place-items:center; border-radius:50%;
+  transition:background .28s,transform .38s var(--ease),color .28s;
+  background:#05151df2; border:1.5px solid #a2fff7; box-shadow:0 0 0 4px #02090b65,0 6px 26px #010609c7;
+}
+.city-pin svg { width:52%; height:auto; stroke-width:1.9 }
+.city-pin:is(:hover,:focus-visible,[aria-pressed=true]) { z-index:2 }
+.city-pin:is(:hover,:focus-visible,[aria-pressed=true]) span {
+  color:#041e28; background:var(--accent); transform:translateY(-4px) scale(1.12);
+  box-shadow:0 0 0 4px #052227c4,0 0 27px #27ffde94,0 9px 20px #00191ac9;
+}
+.city-pin[aria-pressed=true] span::before {
+  content:''; position:absolute; inset:-3px; border:2px solid var(--accent); border-radius:50%;
+  animation:city-beacon 2.5s ease-out infinite; pointer-events:none;
+}
+@keyframes city-beacon { from { transform:scale(1); opacity:.92 } 78%,to { transform:scale(1.9); opacity:0 } }
+.city-pin b {
+  pointer-events:none; position:absolute; bottom:calc(100% + 18px); color:white; background:#04151df5;
+  font-weight:550; padding:9px 14px; border:1px solid #88dfd84d; border-radius:10px;
+  font-size:13px; white-space:nowrap; opacity:0; transform:translateY(7px); transition:opacity .24s,transform .24s;
+}
+.city-pin:focus-visible b { opacity:1; transform:none }
+.services.page .city-pin:nth-of-type(4) b { bottom:auto; top:calc(100% + 22px) }
+@media(hover:hover) { .city-pin:hover b { opacity:1; transform:none } }
+.city-caption {
+  display:flex; justify-content:center; align-items:center; gap:10px; color:#ccf9f4; min-height:40px;
+  font-size:clamp(13px,1vw,17px); margin-top:6px; text-align:center; font-weight:500; text-wrap:balance;
+}
+.city-caption svg { color:var(--accent) }
+@media(max-width:1100px) {
+  .services-layout { grid-template-columns:minmax(0,42fr) minmax(0,55fr) }
+  .service-actions .pill { padding-inline:16px; min-height:46px }
+  .service-actions { column-gap:16px }
+  .city-scene { margin-inline-end:-7% }
+}
+@media(max-width:900px) {
+  .services-layout {
+    grid-template-areas:"intro" "map" "panel"; grid-template-columns:minmax(0,1fr);
+    max-width:710px;
+  }
+  .service-intro { text-align:center }
+  .service-intro .label { justify-content:center; margin-bottom:10px }
+  .service-intro p { margin:12px auto 0; text-wrap:balance; max-width:48ch }
+  .city-scene,.services.page .city-scene { margin:24px -3% 0 }
+  .service-panel { padding-top:12px }
+  .service-text p { min-height:3.4em }
+  .service-actions { margin-top:20px }
+  .services.page .service-intro { text-align:start; width:100%; min-height:170px }
+  .services.page .service-intro h1 { max-width:60% }
+  .services.page .service-intro .label { justify-content:start }
+  .services.page .service-intro p { max-width:60%; margin-inline:0 }
+  .service-tabs button { font-size:14px }
+}
+@media(max-width:700px) {
+  .services.block:not(.page) { padding-block:56px }
+  .services.page .service-intro { min-height:auto }
+  .services.page .service-intro p { margin-top:20px; max-width:none }
+  .services.page .service-intro :is(h1,.label) { width:52% }
+  [dir=rtl] .services.page .service-intro h1 { font-size:clamp(31px,9.5vw,43px) }
+  .services.page .service-intro h1 { min-height:100px; display:flex; flex-wrap:wrap; align-content:center; column-gap:.24em }
+  .service-intro p,.service-text p { font-size:14px }
+  .city-pin { --pin:clamp(30px,6vw,38px) }
+  .city-pin::before { height:64% }
+  .city-pin::after { width:5px; height:5px; top:108% }
+  .city-caption { margin-top:4px; min-height:38px; font-size:12px }
+  .service-tabs button { font-size:12px; padding-bottom:12px; gap:7px }
+  .service-actions .pill,.service-actions .text-action { font-size:13px; gap:7px }
+  .service-actions .pill { padding-inline:14px }
+  .service-actions .text-action svg { width:17px }
+}
+@media(max-width:420px) {
+  .service-actions { column-gap:13px }
+  .service-actions .text-action,.service-actions .pill { font-size:12px }
+  .services.page .service-intro p { margin-top:28px }
+  .city-pin b { display:none }
+}
+@media(max-width:365px) {
+  .service-tabs button { font-size:11px }
+  .service-actions .pill { padding-inline:10px }
+  .service-actions .text-action,.service-actions .pill { gap:5px }
+  .service-actions { column-gap:10px }
+}

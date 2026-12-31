@@ -16,7 +16,8 @@ header.header-cracked { transform:rotate(1.3deg) translateY(3px); border-bottom-
   background:radial-gradient(ellipse at 50% 52%,#19958d33,transparent 66%);
 }
 .nav-hang-duo { width:calc(2.1 * var(--rider)); animation-duration:1.7s; inset-inline-end:max(10vw,(100vw - 1500px)/2) }
-.nav-hang-server { width:calc(1.55 * var(--rider)); animation-duration:6s }
+.nav-hang-server { width:calc(1.55 * var(--rider)); animation-duration:6s; --rider:clamp(90px,8.6vw,148px) }
+.nav-hang-server::before { inset-inline:0 }
 @keyframes swing-sway { 0%,100% { transform:rotate(-4deg) } 50% { transform:rotate(4deg) } }
 .swing-ropes { position:absolute; inset:0 4% 0; height:calc(var(--rider)*1.14 + 25px); display:flex; justify-content:space-between }
 .nav-hang-server .swing-ropes { height:100% }
@@ -63,34 +64,26 @@ header.header-cracked { transform:rotate(1.3deg) translateY(3px); border-bottom-
 .nav-hang ~ main .creative-hero { display:block }
 .nav-hang ~ main .creative-hero > div:first-child { max-width:63% }
 .nav-hang ~ main .process-pulse-card { margin-top:40px }
-.nav-hang ~ main .services.page .service-list { margin-top:clamp(170px,16vw,250px) }
-.nav-hang ~ main .services.page .services-layout { align-items:start }
 @media(max-width:980px) {
   .nav-hang { top:76px; inset-inline-end:10vw; --rider:118px }
   .nav-hang-duo { inset-inline-end:6vw; --rider:108px }
   .nav-hang ~ main .creative-hero > div:first-child { max-width:59% }
 }
-@media(min-width:701px) and (max-width:850px) {
-  .services.page .services-intro { max-width:53% }
-  .nav-hang ~ main .services.page .service-list { margin:0 }
-}
 @media(max-width:700px) {
   .nav-hang { --rider:102px; top:70px; inset-inline-end:8vw }
-  .nav-hang-server { inset-inline-end:5vw; --rider:92px }
+  .nav-hang-server { inset-inline-end:8vw; --rider:92px }
   .nav-hang-duo { --rider:98px; inset-inline-end:10vw }
   .nav-hang-duo ~ main .page { padding-top:283px }
   .nav-hang-duo ~ main .creative-hero > div:first-child { max-width:none }
   .nav-hang-solo ~ main .creative-hero > div:first-child { max-width:none }
-  .nav-hang-solo ~ main .creative-hero :is(h1,.label),.services.page :is(h1,.services-layout > div:first-child > .label) { max-width:57% }
+  .nav-hang-solo ~ main .creative-hero :is(h1,.label) { max-width:57% }
   .nav-hang ~ main .page.news .section-top,.nav-hang ~ main .about h1 { max-width:60%; min-height:148px; justify-content:center; align-items:start }
   .nav-hang ~ main .page h1 { font-size:clamp(33px,7vw,46px) }
-  .nav-hang ~ main .services.page .service-list { margin:0 }
-  .nav-hang ~ main .services.page .services-intro { margin-top:54px }
   .nav-hang ~ main .page { overflow-wrap:break-word }
   .nav-hang ~ main .page.news .section-top { margin-bottom:30px }
 }
 @media(max-width:400px) {
-  .nav-hang-server { --rider:82px }
+  .nav-hang-server { --rider:min(22vw,82px) }
   .nav-hang-solo { --rider:93px }
   .nav-hang ~ main .page h1 { font-size:30px }
 }

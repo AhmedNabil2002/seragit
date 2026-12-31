@@ -1,11 +1,10 @@
 .page { padding-top:clamp(130px,13vw,240px); animation:up .65s var(--ease) }
 .page h1 { font-size:clamp(49px,6.8vw,132px); letter-spacing:-.06em }
-.work-lead,.services-intro { max-width:58ch; margin-block-start:20px; font-size:clamp(15px,1.15vw,20px) }
-.services-intro { max-width:45ch }
+.work-lead { max-width:58ch; margin-block-start:20px; font-size:clamp(15px,1.15vw,20px) }
 #projects .section-top .text-action,.news .section-top .text-action { flex-shrink:0 }
 .about-resources { display:flex; flex-wrap:wrap; gap:4px clamp(24px,4vw,62px); margin-block:-3vw clamp(38px,5vw,80px) }
 .about-resources svg { width:19px; color:var(--accent) }
-.work-cards,.more-work,.case-text,.case-top,.services-layout,.about-text { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(25px,2.2vw,62px) }
+.work-cards,.more-work,.case-text,.case-top,.about-text { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(25px,2.2vw,62px) }
 .work-art,.case-picture { display:grid; position:relative; isolation:isolate; place-items:center; border-radius:22px; overflow:hidden; background:linear-gradient(132deg,#745446,#c67841 60%,#722b10) }
 .work-art { aspect-ratio:1.24; perspective:1300px }
 .work-card { display:block }
@@ -43,22 +42,12 @@
 .next-work:hover svg { transform:translate(6px,-6px); color:var(--accent) }
 .partners { display:grid; grid-template-columns:repeat(6,1fr); gap:2%; border-radius:18px; background:white; padding:0 3%; align-items:center }
 .services,.news { border-top:1px solid var(--line); border-bottom:1px solid var(--line) }
-.services { background:radial-gradient(ellipse at 20% 50%,#08252b69,transparent 48%),#070d10 }
-.services-layout { align-items:center; grid-template-columns:44% 51%; gap:5% }
-.sculpture { margin-top:30px; margin-inline:-6% 5% }
-.service-list > div,.faq details { border-top:1px solid var(--line) }
-.service-list > div > button,.faq summary { display:flex; width:100%; text-align:start; align-items:center; padding-block:clamp(19px,2vw,42px); gap:5%; font-size:clamp(21px,2vw,36px); font-weight:550; letter-spacing:-.035em; transition:color .3s }
-.service-list .mono { color:var(--muted); font-size:13px }
-.service-list .chosen .mono,.service-list .chosen svg,.service-list button:hover,.faq summary:hover { color:var(--accent) }
-.service-list .chosen button { color:white; opacity:1 }
-.service-list button svg,.faq summary svg { margin-inline-start:auto; transition:transform .5s var(--ease) }
-.service-list .chosen svg,.faq details[open] svg { transform:rotate(45deg) }
-.service-list > div > div { display:grid; grid-template-rows:0fr; transition:grid-template-rows .5s var(--ease) }
-.service-list > div > div > div { overflow:hidden }
-.service-list .chosen > div { grid-template-rows:1fr }
-.service-list p,.faq p { font-size:clamp(15px,1.13vw,20px); max-width:58em; padding-bottom:32px }
-.service-list p { padding-inline:calc(5% + 18px) 5% }
-.service-list a { margin-top:18px }
+.faq details { border-top:1px solid var(--line) }
+.faq summary { display:flex; width:100%; text-align:start; align-items:center; padding-block:clamp(19px,2vw,42px); gap:5%; font-size:clamp(21px,2vw,36px); font-weight:550; letter-spacing:-.035em; transition:color .3s }
+.faq summary:hover { color:var(--accent) }
+.faq summary svg { margin-inline-start:auto; transition:transform .5s var(--ease) }
+.faq details[open] svg { transform:rotate(45deg) }
+.faq p { font-size:clamp(15px,1.13vw,20px); max-width:58em; padding-bottom:32px }
 .faq summary { list-style:none; cursor:pointer }
 .faq summary::-webkit-details-marker { display:none }
 .stories { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:55px 2.5vw }
@@ -74,14 +63,12 @@
 .article .dialog-content > div { padding:clamp(22px,3vw,50px) }
 .article h2 { font-size:clamp(27px,2.6vw,44px); line-height:1.22 }
 .article p { margin-top:20px; font-size:16px }
-[dir=rtl] :is(.service-list button,.faq summary,.stories strong) { letter-spacing:0; line-height:1.55 }
+[dir=rtl] :is(.faq summary,.stories strong) { letter-spacing:0; line-height:1.55 }
 [dir=rtl] .return svg { transform:scaleX(-1) }
 @media (max-width:850px) {
   .work-art { border-radius:14px }
   .screenshot { border-radius:5px; box-shadow:0 0 0 2px #080c0f,0 15px 28px #04102699 }
   .stories { grid-template-columns:repeat(2,minmax(0,1fr)); gap:38px 22px }
-  .services-layout { grid-template-columns:1fr; gap:24px }
-  .sculpture { max-width:460px; margin:14px auto 0 }
   .partners { grid-template-columns:repeat(3,1fr); padding:4% }
 }
 @media (max-width:700px) {
@@ -96,7 +83,5 @@
   .case-picture { border-radius:10px }
   .case-picture img { width:100%; border-radius:6px }
   .next-work { margin-top:32px }
-  .service-list .mono { font-size:11px }
-  .service-list button svg { width:19px }
   .article .label { font-size:10px }
 }

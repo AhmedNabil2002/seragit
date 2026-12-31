@@ -6,12 +6,13 @@ import { projects } from './projects'
 import { Logo } from './Shared'
 import { Hero } from './Hero'
 import { Studio } from './Studio'
+import { Services } from './Services'
 import { Team } from './Team'
 import { CompanyStory, Expertise, FAQ, Partners, Stats } from './Company'
 import { ProcessPage, SolutionsPage } from './CreativePages'
 import { NavbarSwing, ProjectsErrorIntro } from './PageCrew'
 import { Footer } from './Footer'
-import { Work, CaseStudy, Services, About, News, NotFound } from './Sections'
+import { Work, CaseStudy, About, News, NotFound } from './Sections'
 
 function Header({ toggle }: { toggle: () => void }) {
   const { lang, t } = useLocale()

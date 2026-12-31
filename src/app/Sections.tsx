@@ -5,7 +5,6 @@ import { Label, Dialog, ProjectWebsite } from './Shared'
 import { useLocale } from './locale'
 import { archiveCategories, projectArchive, projects, type Project } from './projects'
 import { news } from './news'
-import { ServiceArt } from './ServiceArt'
 import medCover from '../assets/images/Project1.png'
 import '../styles/sections.css'
 import '../styles/archive.css'
@@ -211,41 +210,6 @@ export function CaseStudy() {
       </figure>
     </Dialog>}
   </article>
-}
-
-export function Services({full = false}) {
-  const { t } = useLocale()
-  const [active, setActive] = useState(0)
-  const Heading = full ? 'h1' : 'h2'
-  const items = [
-    [t('Custom software','البرمجيات المخصصة'), t('We build asset registers, maintenance systems and internal tools around the way your team works. Your people can track an issue from its first report to the final repair.', 'نبني أنظمة لإدارة الأصول والصيانة وأدوات داخلية تتوافق مع طريقة عمل فريقك، ليتمكن من تتبّع الأعطال من لحظة البلاغ وحتى إتمام الإصلاح.')],
-    [t('Web & mobile apps','تطبيقات الويب والموبايل'), t('We build bilingual websites, booking platforms and mobile apps. We test critical steps like comparing plans, requesting a quote and completing a booking across screen sizes.', 'نطوّر مواقع ثنائية اللغة ومنصات حجز وتطبيقات موبايل. نختبر خطوات مقارنة الباقات وطلب عروض الأسعار وإتمام الحجز على مختلف الشاشات.')],
-    [t('AI & automation','الذكاء الاصطناعي والأتمتة'), t('We connect existing data to recommendation tools, early warnings and automated workflows. Your team sets the rules for when a person needs to review a decision.', 'نربط بياناتك بأدوات التوصية والتنبيه المبكر وأتمتة المهام، ويضع فريقك قواعد واضحة للقرارات التي تحتاج إلى مراجعة بشرية.')],
-    [t('Cloud & security','السحابة والأمن السيبراني'), t('We plan cloud migrations, configure access by role and monitor the services your product depends on. Our team stays involved after launch for updates and support.', 'نخطط للانتقال إلى السحابة، ونضبط صلاحيات الوصول حسب الدور، ونتابع الخدمات التي يعتمد عليها منتجك. ونواصل تقديم التحديثات والدعم بعد الإطلاق.')],
-    [t('UI/UX design','تصميم تجربة المستخدم'), t('We prototype the steps customers take, test them with real content and turn the design into reusable components that work in Arabic and English.', 'نصمّم نماذج تفاعلية لمسارات العملاء ونختبرها بمحتوى فعلي ثم نحوّل التصميم إلى مكوّنات قابلة لإعادة الاستخدام بالعربية والإنجليزية.')],
-  ]
-  return <section className={'services block' + (full ? ' page' : '')}>
-    <div className="wrap services-layout">
-      <div data-reveal>
-        <Label>{t('Capabilities','قدراتنا')}</Label>
-        <Heading>{t('Our services','خدماتنا')}<em>.</em></Heading>
-        <p className="services-intro">{t('At Seragit, we provide a comprehensive range of IT services designed to enhance operations, optimize performance, and drive sustainable growth.',
-          'نقدّم في سيراجيت مجموعة متكاملة من خدمات تكنولوجيا المعلومات لتحسين سير العمل ورفع كفاءة الأداء ودعم النمو المستدام.')}</p>
-        <div className="sculpture"><ServiceArt index={Math.max(0,active)} /></div>
-      </div>
-      <div className="service-list" data-reveal>
-        {items.map(([title,desc],i) => <div key={i} className={active === i ? 'chosen' : ''}>
-          <button aria-expanded={active===i} aria-controls={'service-'+i} onClick={() => setActive(active === i ? -1 : i)}>
-            <span className="mono">0{i+1}</span>{title}<Plus />
-          </button>
-          <div id={'service-'+i} aria-hidden={active!==i}><div><p>{desc}</p></div></div>
-        </div>)}
-        <Link to={full ? '/services#contact' : '/services'} className="text-action">
-          {full ? t('Discuss a project','ناقش مشروعك معنا') : t('View all services','عرض كل الخدمات')} <ArrowUpRight />
-        </Link>
-      </div>
-    </div>
-  </section>
 }
 
 export function About() {

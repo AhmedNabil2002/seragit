@@ -117,7 +117,7 @@ function CairoOffice() {
     </div>
     <iframe className="office-map" title={t('Seragit office in Nasr City, Cairo', 'موقع مكتب سيراجيت في مدينة نصر، القاهرة')}
       loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen
-      src={`https://www.google.com/maps?q=${coordinates}&t=m&z=17&hl=${lang}&output=embed`} />
+      src={`https://www.google.com/maps?q=${coordinates}&t=k&z=17&hl=${lang}&output=embed`} />
   </section>
 }
 

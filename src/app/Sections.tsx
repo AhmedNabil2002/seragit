@@ -262,7 +262,9 @@ export function News({ full = false }) {
     </div>
     <div className="stories">
       {articles.map((item, i) => <button data-reveal key={item.slug} onClick={() => setStory(item)} aria-haspopup="dialog">
-        <span className="news-art"><img src={item.image} alt="" loading={full && !i ? 'eager' : 'lazy'} /></span>
+        <span className="news-art" data-poster={'poster' in item ? item.poster : undefined}>
+          <img src={item.image} alt="" loading={full && !i ? 'eager' : 'lazy'} />
+        </span>
         <span className="news-copy">
           {full && i === 0 && <span className="news-featured">{t('Featured', 'الخبر الرئيسي')}</span>}
           <small>{full && <span>{item.category[lang]}</span>}{item.date[lang]} {!full && <ArrowUpRight />}</small>
@@ -274,7 +276,7 @@ export function News({ full = false }) {
     </div>
     {full && <Newsletter />}
     {story && next && <Dialog key={story.slug} className="article" label={story.title[lang]} onClose={() => setStory(null)}>
-      <img src={story.image} alt="" />
+      <img src={story.image} data-poster={'poster' in story ? story.poster : undefined} alt="" />
       <div>
         <Label>{story.category[lang]} · {story.date[lang]}</Label>
         <h2>{story.title[lang]}</h2>

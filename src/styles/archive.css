@@ -80,6 +80,14 @@ button.case-picture { width:100%; cursor:zoom-in }
 
 /* The lead story opens the news index. The homepage uses the compact grid. */
 .news-copy { width:100% }
+.news-art[data-poster] {
+  aspect-ratio:1.25;
+  background:radial-gradient(ellipse,#39245d,#19122e);
+}
+/* Posters carry text at the edges. Keep it visible, including during hover. */
+.stories .news-art[data-poster] img {
+  object-fit:contain; transform:none; padding:4% 0; filter:none;
+}
 .news.page .stories { display:block }
 .news.page .stories button {
   width:100%; display:grid; grid-template-columns:18% minmax(0,1fr) auto; align-items:center;
@@ -110,6 +118,9 @@ button.case-picture { width:100%; cursor:zoom-in }
 .newsletter p { margin-top:14px; max-width:49ch }
 .article .dialog-content { display:flow-root }
 .article .dialog-close { position:sticky; float:inline-end; margin-top:14px; margin-inline-end:14px; margin-bottom:-54px }
+.article img[data-poster] {
+  padding:16px 0; background:radial-gradient(ellipse,#28184b,transparent 80%);
+}
 .article h3 { font-size:22px; margin-top:32px; margin-bottom:16px; letter-spacing:-.025em }
 .article li { position:relative; padding-inline-start:21px; color:#d3dfe2; line-height:1.65; margin-bottom:10px }
 .article li::before { content:""; width:6px; height:6px; position:absolute; inset-inline-start:0; top:.65em; border-radius:50%; background:var(--accent) }
@@ -129,6 +140,7 @@ button.case-picture { width:100%; cursor:zoom-in }
   .archive li span { display:none }
 }
 @media (max-width:700px) {
+  .article img[data-poster] { padding:60px 10px 0; max-height:calc(50svh + 60px) }
   #projects.page .section-top { min-height:112px; width:67%; align-items:start }
   .news.page .section-top { grid-template-columns:1fr; gap:18px }
   .news.page .label { margin-bottom:10px }

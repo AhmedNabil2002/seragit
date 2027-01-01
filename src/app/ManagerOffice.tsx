@@ -150,6 +150,38 @@ function WalkingLeg({ back = false }: { back?: boolean }) {
   </g>
 }
 
+function BrokenServer() {
+  return <g>
+    {/* A couple of patch cables are all that's holding the rack together. */}
+    <path d="M-95 53C-97 119-54 115-47 60M-103 42Q-61 90-51 38" strokeWidth="7" fill="none"/>
+    <path d="M-95 53C-97 119-54 115-47 60" stroke="#ff8151" strokeWidth="3.5" fill="none"/>
+    <path d="M-103 42Q-61 90-51 38" stroke="#36ead6" strokeWidth="3" fill="none"/>
+    <g transform="rotate(6 -32 82)">
+      <path fill="#95bfce" d="M-63 20h38q5 0 5 5v53q0 5-5 5h-38l8-19-12-10 13-17-14-4Z"/>
+      <path d="M-60 26h35" stroke="#efffff" strokeWidth="2"/>
+      {[34,50,66].map(y => <g key={y}>
+        <rect x="-52" y={y} width="27" height="12" rx="2" fill="#10293a" strokeWidth="1.5"/>
+        <path d={`M-47 ${y+4}h17m-17 4h17`} stroke="#6496a8" strokeWidth="2"/>
+      </g>)}
+      <path fill="none" stroke="#ffb34e" strokeWidth="3" d="m-60 23-4 8 13 5-12 17 11 10-8 17"/>
+    </g>
+    <g className="office-broken-rack">
+      <path fill="#95bfce" d="M-80 20h-45q-5 0-5 5v53q0 5 5 5h45l8-19-12-10 13-17-14-4Z"/>
+      <path d="M-125 26h39" stroke="#efffff" strokeWidth="2"/>
+      {[34,50,66].map(y => <g className="office-rack" key={y}>
+        <rect x="-125" y={y} width="36" height="12" rx="2" fill="#10293a" strokeWidth="1.5"/>
+        <circle cx="-118" cy={y+6} r="3.4" fill="#3fffd7" stroke="none"/>
+        <circle className="office-led" cx="-106" cy={y+6} r="3.4" fill="#ff6541" stroke="none"/>
+      </g>)}
+      <path fill="none" stroke="#ffb34e" strokeWidth="3" d="m-85 23-4 11 13 5-12 16 12 10-7 14"/>
+    </g>
+    <g className="office-spark" fill="#ffef79" stroke="#54230e" strokeWidth="2">
+      <path d="m-76-5-12 23h9l-5 16 20-24h-10l8-15Z"/>
+      <path d="m-96 10-14-12 6-4zm36 4 10-16 6 6Z"/>
+    </g>
+  </g>
+}
+
 function Seif() {
   return <g clipPath="url(#office-path)">
     <g className="office-walk">
@@ -165,15 +197,8 @@ function Seif() {
         <path fill="#f4faff" d="m-7 78 25-1-8 57z"/>
         <path fill="#ffc65e" d="m1 89 7-4 6 6-3 6 5 29-7 7-5-8 2-28z" strokeWidth="2"/>
         <path fill="#495771" d="m-6 79-13 13 11 4-5 5 23 34zm22 0 9 13-6 3 4 5-13 35z"/>
+        <BrokenServer/>
         <g transform="rotate(5 -32 82)">
-          <rect x="-105" y="25" width="85" height="58" rx="5" fill="#95bfce"/>
-          <path d="M-105 32h84" stroke="#ecffff" strokeWidth="2"/>
-          {[0, 1, 2].map(i => <g className="office-rack" key={i} transform={'translate(-100 ' + (35 + i * 15) + ')'}>
-            <rect width="75" height="13" rx="3" fill="#10293a" strokeWidth="1.5"/>
-            <circle cx="8" cy="6.5" r="3" fill="#3fffd7" stroke="none"/>
-            <circle className="office-led" cx="18" cy="6.5" r="3" fill="#ffcb72" stroke="none"/>
-            <path d="M30 5h38m-38 4h38" strokeWidth="2" stroke="#588292"/>
-          </g>)}
           <path d="m-28 83-16 43q-4 7-12 0l-23-35 16-8 10 18 15-18" fill="#303748"/>
           <path d="m-78 95-5-9 16-7 5 9z" fill="#f2ffff"/>
           <path d="M-81 88q-17-12-10-21 4-3 8 5l5 2q-2-13 6-9l6 15z" fill="#f3b582"/>
@@ -194,8 +219,8 @@ export function ManagerOffice() {
   const toggle = paused ? t('Resume animation', 'تشغيل المشهد') : t('Pause animation', 'إيقاف المشهد مؤقتًا')
   return <div className="manager-office" data-paused={paused}>
     <svg key={take} viewBox="0 0 640 352" role="img" aria-label={t(
-      'Seif walks behind Tarek’s chair carrying a server on his shoulder and exits through the opposite door. Tarek looks around, shrugs and goes back to work.',
-      'يدخل سيف من باب المكتب حاملًا خادمًا على كتفه ويمرّ خلف كرسي طارق عجان ويخرج من الباب المقابل. يلتفت طارق حوله في حيرة ثم يعود إلى عمله.'
+      'Seif carries a server snapped in two behind Tarek’s chair. The halves swing on their cables as he exits through the opposite door. Tarek looks around, shrugs and goes back to work.',
+      'يدخل سيف حاملًا على كتفه سيرفر مكسورًا نصفين، يتأرجح أحدهما على الأسلاك. يمرّ خلف كرسي طارق عجان ويخرج من الباب المقابل. يلتفت طارق حوله في حيرة ثم يعود إلى عمله.'
     )}>
       <OfficeWindow/>
       <Door/><Door exit/>

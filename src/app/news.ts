@@ -76,6 +76,7 @@ export const news = [
   {
     slug: 'pepsi-2024',
     image: '/news/Event8.webp',
+    poster: true,
     date: { en: 'December 2024', ar: 'ديسمبر ٢٠٢٤' },
     title: {
       en: 'A year of fieldwork and training with PEPSI',

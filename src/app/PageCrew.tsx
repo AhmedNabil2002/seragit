@@ -18,7 +18,7 @@ export function NavbarSwing({
   const isServices = pathname === '/services'
   const isSolutions = pathname === '/solutions'
   const isAbout = pathname === '/about'
-  const isNews = pathname === '/news'
+  const isTeam = pathname === '/team'
   const isProcess = pathname === '/process'
 
   useEffect(() => {
@@ -91,24 +91,22 @@ export function NavbarSwing({
     )
   }
 
-  let solo: { id: EngineerId; label: string } | null = null
-  if (isNews) solo = { id: 'ibrahim', label: t('Ibrahim coding', 'إبراهيم يبرمج') }
-  else if (isProcess) solo = { id: 'mosalam', label: t('Mosalam mapping', 'مسلم يحلل') }
-  else if (isAbout) solo = { id: 'nabil', label: t('Nabil building', 'نبيل يطوّر') }
-
-  if (!solo) return null
+  if (!isAbout && !isProcess && !isTeam) return null
+  const riders: EngineerId[] = isProcess ? ['mosalam', 'nabil'] : [isAbout ? 'ibrahim' : 'basmala']
+  const label = isProcess ? t('Mosalam and Nabil working together', 'مسلم ونبيل يعملان معًا')
+    : isAbout ? t('Ibrahim coding', 'إبراهيم يبرمج') : t('Basmala coding', 'بسملة تبرمج')
 
   return (
-    <div key={solo.id} className="nav-hang nav-hang-solo" role="img" aria-label={solo.label}>
+    <div key={pathname} className={isProcess ? 'nav-hang nav-hang-duo process-pair' : 'nav-hang nav-hang-solo'} role="img" aria-label={label}>
       <div className="swing-ropes">
         <i className="rope left" />
         <i className="rope right" />
       </div>
       <div className="swing-rig">
         <div className="swing-riders">
-          <div className="rider">
-            <Person id={solo.id} pose="swing" mood="focused" />
-          </div>
+          {riders.map(id => <div className="rider" key={id}>
+            <Person id={id} pose="swing" mood="focused" />
+          </div>)}
         </div>
         <div className="swing-plank" />
       </div>

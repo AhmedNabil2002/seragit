@@ -16,6 +16,8 @@ header.header-cracked { transform:rotate(1.3deg) translateY(3px); border-bottom-
   background:radial-gradient(ellipse at 50% 52%,#19958d33,transparent 66%);
 }
 .nav-hang-duo { width:calc(2.1 * var(--rider)); animation-duration:1.7s; inset-inline-end:max(10vw,(100vw - 1500px)/2) }
+.nav-hang.process-pair { animation-duration:5s }
+.process-pair .rider + .rider { --beat:-1.6s }
 .nav-hang-server { width:calc(1.55 * var(--rider)); animation-duration:6s; --rider:clamp(90px,8.6vw,148px) }
 .nav-hang-server::before { inset-inline:0 }
 @keyframes swing-sway { 0%,100% { transform:rotate(-4deg) } 50% { transform:rotate(4deg) } }
@@ -59,8 +61,7 @@ header.header-cracked { transform:rotate(1.3deg) translateY(3px); border-bottom-
 .led.fix { animation:led-fix 2.4s ease-in-out infinite }
 @keyframes led-blink { 50% { opacity:.25 } }
 @keyframes led-fix { 0%,42% { background:#ff4d5a; box-shadow:0 0 8px #ff4d5a } }
-.nav-hang ~ main .page.news .section-top,.nav-hang ~ main .about h1 { max-width:68%; min-height:clamp(165px,14vw,220px) }
-.nav-hang ~ main .page.news .section-top { align-items:center; margin-bottom:clamp(68px,6.6vw,120px) }
+.nav-hang ~ main .about h1 { max-width:68%; min-height:clamp(165px,14vw,220px) }
 .nav-hang ~ main .creative-hero { display:block }
 .nav-hang ~ main .creative-hero > div:first-child { max-width:63% }
 .nav-hang ~ main .process-pulse-card { margin-top:40px }
@@ -77,10 +78,10 @@ header.header-cracked { transform:rotate(1.3deg) translateY(3px); border-bottom-
   .nav-hang-duo ~ main .creative-hero > div:first-child { max-width:none }
   .nav-hang-solo ~ main .creative-hero > div:first-child { max-width:none }
   .nav-hang-solo ~ main .creative-hero :is(h1,.label) { max-width:57% }
-  .nav-hang ~ main .page.news .section-top,.nav-hang ~ main .about h1 { max-width:60%; min-height:148px; justify-content:center; align-items:start }
+  .nav-hang ~ main .about h1 { max-width:60%; min-height:148px; justify-content:center; align-items:start }
   .nav-hang ~ main .page h1 { font-size:clamp(33px,7vw,46px) }
   .nav-hang ~ main .page { overflow-wrap:break-word }
-  .nav-hang ~ main .page.news .section-top { margin-bottom:30px }
+  .nav-hang.process-pair { inset-inline-end:calc(50% - 1.05 * var(--rider)) }
 }
 @media(max-width:400px) {
   .nav-hang-server { --rider:min(22vw,82px) }

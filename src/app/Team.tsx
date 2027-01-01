@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, RotateCcw, Camera, PenTool } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Person, type EngineerId } from './Characters'
@@ -55,8 +55,10 @@ function Portrait({ person }: { person: Engineer }) {
 
 const scenes: Record<EngineerId, string> = {
   atef: '/projects', amr: '/solutions', fares: '/solutions', seif: '/services',
-  nabil: '/about', ibrahim: '/news', mosalam: '/process',
+  nabil: '/process', mosalam: '/process', basmala: '/team', ibrahim: '/about', manager: '/news',
 }
+
+const position = (n: number) => String(n).padStart(2, '0')
 
 function SwitchStyle({illustrated, toggle}: {illustrated:boolean; toggle:()=>void}) {
   const {t} = useLocale()
@@ -71,9 +73,18 @@ function Profile({ start, close, cartoon }: { start: number; close: () => void; 
   const [drawn, setDrawn] = useState(cartoon)
   const [index, setIndex] = useState(start)
   const member = engineers[index]
-  const step = (by: number) => setIndex(i => (i + by + engineers.length) % engineers.length)
+  const step = useCallback((by: number) => setIndex(i => (i + by + engineers.length) % engineers.length), [])
   const scroller = useRef<HTMLDivElement>(null)
   useEffect(() => { scroller.current?.scrollTo(0, 0) }, [index])
+  useEffect(() => {
+    function move(event: KeyboardEvent) {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      if (event.key === 'ArrowLeft') step(-1)
+      if (event.key === 'ArrowRight') step(1)
+    }
+    window.addEventListener('keydown', move)
+    return () => window.removeEventListener('keydown', move)
+  }, [step])
 
   return <Dialog label={member.name[lang]} onClose={close} className="profile">
     <div className="profile-grid" ref={scroller}>
@@ -90,10 +101,10 @@ function Profile({ start, close, cartoon }: { start: number; close: () => void; 
         <Link to={scenes[member.id]} onClick={close} className="text-action">{t('Watch the animation','شاهد المشهد الكرتوني')} <ArrowUpRight size={17}/></Link>
       </div>
     </div>
-    <div className="profile-nav">
-      <button onClick={() => step(-1)}><ArrowLeft />{t('Previous', 'السابق')}</button>
-      <span className="mono" dir="ltr">0{index + 1} / 07</span>
-      <button onClick={() => step(1)}>{t('Next engineer', 'المهندس التالي')}<ArrowRight /></button>
+    <div className="profile-nav" dir="ltr">
+      <button type="button" onClick={() => step(-1)}><ArrowLeft />{t('Previous', 'السابق')}</button>
+      <span className="mono" aria-live="polite">{position(index + 1)} / {position(engineers.length)}</span>
+      <button type="button" onClick={() => step(1)}>{t('Next', 'التالي')}<ArrowRight /></button>
     </div>
   </Dialog>
 }
@@ -125,29 +136,31 @@ export function Team({full = false}: {full?:boolean}) {
     </svg>
     <div className="section-top">
       <div>
-        <Label>{t('Our team', 'فريقنا')}</Label>
-        <Heading>{t('Meet the ', 'تعرّف على ')}<span className="gradient">{t('engineers','مهندسينا')}</span><em>.</em></Heading>
+        <Label>{t('Behind the scenes', 'خلف الكواليس')}</Label>
+        <Heading>{t('Meet the ', 'تعرّف على ')}<span className="gradient">{t('team','فريقنا')}</span><em>.</em></Heading>
       </div>
+      {full && <p className="cast-copy">{t('Choose a teammate to explore their work and watch their cartoon scene.', 'اختار أي شخصية عشان تعرف دورها في الفريق وتشوف مشهدها الكرتوني.')}</p>}
       <div className="cast-controls">
-      {!drawn && <button className="text-action replay" onClick={() => setAnimation(i => i + 1)}>
-        <RotateCcw size={17} />{t('Replay assembly', 'إعادة التجميع')}
-      </button>}
-      <SwitchStyle illustrated={drawn} toggle={()=>setDrawn(!drawn)} />
+        <SwitchStyle illustrated={drawn} toggle={()=>setDrawn(!drawn)} />
+        {!drawn && <button className="text-action replay" onClick={() => setAnimation(i => i + 1)}>
+          <RotateCcw size={17} />{t('Replay assembly', 'إعادة التجميع')}
+        </button>}
       </div>
     </div>
-    {full && <p className="cast-copy">{t('Seven engineers, one team. Pick a face to explore their craft and watch their scene.', 'سبعة مهندسين في فريق واحد. اختار أي شخصية عشان تعرف دورها وتشوف مشهدها.')}</p>}
-    <div className={'lineup' + (animation ? ' assembled' : '')} ref={stage}>
+    {/* Keep the same group photo and left/right navigation in either language. */}
+    <div className={'lineup' + (animation ? ' assembled' : '')} ref={stage} dir="ltr">
       {engineers.map((person, index) => (
-        <button key={person.id} className={'engineer ' + person.id} style={{
-          '--rank': Math.abs(index - 3), '--beat': -(index * .71) + 's',
+        <button key={person.id} dir={lang === 'ar' ? 'rtl' : 'ltr'} className={'engineer ' + person.id} style={{
+          '--rank': Math.abs(index - (engineers.length - 1) / 2), '--beat': -(index * .71) + 's',
         } as CSSProperties}
           onClick={() => setActive(index)} aria-haspopup="dialog">
           {drawn ? <div className="illustration"><Person id={person.id} pose={person.id === 'atef' ? 'idea' : 'stand'} /></div>
             : <Portrait key={animation} person={person} />}
           <span className="engineer-caption">
-            <strong>{person.name[lang]} <ArrowUpRight size={15} /></strong>
+            <strong>{person.name[lang]}</strong>
             <small>{person.role[lang]}</small>
           </span>
+          <ArrowUpRight className="engineer-open" aria-hidden="true" />
         </button>
       ))}
     </div>

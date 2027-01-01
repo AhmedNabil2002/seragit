@@ -10,6 +10,8 @@ type Actor = EngineerId | 'kid'
 
 // Suit, lapel, tie, complexion, build, head size and height are independent.
 const wardrobe = {
+  basmala: ['#302f43','#56516b','#e9b970','#df956c',.93,108,1],
+  manager: ['#232c40','#43536a','#69cfc4','#dc9565',1.15,116,1],
   atef:    ['#26354f','#42597a','#1edaC6','#cc8255',1,119,1],
   kid:     ['#2b4365','#48688b','#28e3ce','#db9163',.93,143,.89],
   amr:     ['#383a50','#53586e','#f29954','#d18b59',1.22,113,1],
@@ -22,7 +24,7 @@ const wardrobe = {
 
 // The atlas stores four drawings. Keep each chin attached to the collar, even
 // as the silhouette changes from smiling to looking down, yelling or blinking.
-function Face({ id, mood }: { id: Actor; mood: Mood }) {
+export function Face({ id, mood }: { id: Actor; mood: Mood }) {
   const height = wardrobe[id][5] * (id === 'kid' ? 1 : 1.12)
   const frame = (i: 0 | 1 | 2 | 3) => {
     const [x,y,w,h] = frames[id][i]
@@ -38,6 +40,21 @@ function Face({ id, mood }: { id: Actor; mood: Mood }) {
     <g className="toon-awake">{frame(mood === 'focused' ? 1 : 0)}</g>
     <g className="toon-blink">{frame(3)}</g>
   </g>
+}
+
+function Blazer() {
+  return <>
+    <path fill="var(--jacket)" d="M90 124 63 135Q55 137 58 155L68 191 55 258Q83 266 108 255L114 237 121 256Q140 262 165 255L152 192 163 149Q165 139 156 136L127 124Z"/>
+    <path fill="#14172c" stroke="none" d="m61 153 25 51-13 8 31 12-16 33-30-1 12-64ZM152 178l-1 30 9 45-11 2-14-46 13 2Z"/>
+    <path fill="#f9e9d8" d="M86 128 130 125 111 196Z"/>
+    <path fill="var(--lapel)" d="M91 124 73 142 84 146 78 154 112 204ZM130 125 149 143 137 147 144 153 107 207Z"/>
+    <path fill="none" strokeWidth="1.6" d="m70 222 18 3m44 0 17-4m-39-17 3 33"/>
+    <circle cx="110" cy="207" r="3.3" fill="var(--tie)" strokeWidth="1.5"/>
+    <circle cx="111" cy="222" r="3.3" fill="var(--tie)" strokeWidth="1.5"/>
+    <path fill="#633728" d="M82 98Q93 116 139 94L134 119Q116 148 58 137L84 120Z"/>
+    <path fill="#3d1f1b" stroke="none" d="M84 111Q106 126 134 109L131 118Q108 132 82 134L62 136 94 125Z"/>
+    <path fill="none" stroke="#ad7459" strokeWidth="2" d="M75 133Q112 133 130 116"/>
+  </>
 }
 
 function Suit() {
@@ -133,6 +150,8 @@ function arm(actor: Actor, pose: Pose, right: boolean): Gesture {
   if (pose === 'stomp') return 'hip'
   if (pose === 'idea' && right) return 'point'
   if (pose === 'server') return right ? 'hip' : 'reach'
+  if (actor === 'basmala') return right ? 'wave' : 'side'
+  if (actor === 'manager') return right ? 'side' : 'notes'
   if (actor === 'mosalam') return right ? 'notes' : 'side'
   if (actor === 'nabil' || actor === 'amr') return right ? 'hip' : 'side'
   if (actor === 'fares' || actor === 'seif') return right ? 'wave' : 'hip'
@@ -164,7 +183,7 @@ export function Person({ id, pose='stand', mood='happy', kid=false, className=''
       <g transform={'translate(' + (110*(1-build)) + ' 0) scale(' + build + ' 1)'}>
         <Legs pose={pose} seated={seated}/>
         <g className="toon-upper">
-          <Suit/>
+          {actor === 'basmala' ? <Blazer/> : <Suit/>}
           {[-1,1].map(side => <g key={side} transform={side === -1 ? 'translate(220 0) scale(-1 1)' : ''}>
             <Sleeve gesture={arm(actor, pose, side === 1)}/>
           </g>)}

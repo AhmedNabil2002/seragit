@@ -5,6 +5,7 @@ import { Label, Dialog, ProjectWebsite } from './Shared'
 import { useLocale } from './locale'
 import { archiveCategories, projectArchive, projects, type Project } from './projects'
 import { news } from './news'
+import { ManagerOffice } from './ManagerOffice'
 import medCover from '../assets/images/Project1.png'
 import '../styles/sections.css'
 import '../styles/archive.css'
@@ -228,7 +229,7 @@ export function About() {
     </div>
     <Label>{t('Clients & partners','عملاء وشركاء')}</Label>
     <div className="partners">{[[5,'Schneider Electric'],[13,'Metito'],[20,'GOPA Infra'],[8,'MED'],[11,'HCWW'],[16,'WMRA']].map(([i,alt]) =>
-      <img key={i} src={'/partners/'+i+'.webp'} alt={String(alt)} />)}</div>
+      <img key={i} src={'/partners-color/'+i+'.png'} alt={String(alt)} width="260" height="260" loading="lazy" />)}</div>
   </section>
 }
 
@@ -257,7 +258,7 @@ export function News({ full = false }) {
   return <section className={'news wrap block' + (full ? ' page' : '')}>
     <div className="section-top" data-reveal>
       <div><Label>{t('News', 'الأخبار')}</Label><Heading>{full ? t('News & insights', 'أخبار ومقالات') : t('Latest news & updates', 'آخر الأخبار والمستجدات')}<em>.</em></Heading></div>
-      {!full && <Link className="text-action" to="/news">{t('View all news', 'عرض كل الأخبار')} <ArrowUpRight /></Link>}
+      {full ? <ManagerOffice /> : <Link className="text-action" to="/news">{t('View all news', 'عرض كل الأخبار')} <ArrowUpRight /></Link>}
     </div>
     <div className="stories">
       {articles.map((item, i) => <button data-reveal key={item.slug} onClick={() => setStory(item)} aria-haspopup="dialog">

@@ -1,5 +1,11 @@
-/* Keep the outer edge free for the header illustration on the two index pages. */
-:is(#projects,.news).page .section-top { width:72%; min-height:130px; align-items:center }
+/* Projects reserves the outer edge. The office is part of the News intro. */
+#projects.page .section-top { width:72%; min-height:130px; align-items:center }
+.news.page { padding-top:clamp(112px,10vw,186px) }
+.news.page .section-top {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,51%);
+  align-items:center; gap:clamp(24px,3vw,52px);
+}
+.news.page .section-top h1 { font-size:clamp(44px,6vw,108px) }
 :is(#projects,.news).page .section-top h1 { text-wrap:balance }
 .work-art::after {
   content:""; position:absolute; inset:-100% -40%; pointer-events:none;
@@ -123,7 +129,9 @@ button.case-picture { width:100%; cursor:zoom-in }
   .archive li span { display:none }
 }
 @media (max-width:700px) {
-  :is(#projects,.news).page .section-top { min-height:112px; width:67%; align-items:start }
+  #projects.page .section-top { min-height:112px; width:67%; align-items:start }
+  .news.page .section-top { grid-template-columns:1fr; gap:18px }
+  .news.page .label { margin-bottom:10px }
   :is(#projects,.news).page .section-top h1 { font-size:clamp(36px,9.8vw,54px) }
   .archive > div.archive-filters { gap:8px; padding-bottom:20px }
   .archive-filters button { font-size:12px; padding:10px 13px; min-height:40px }

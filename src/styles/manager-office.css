@@ -1,0 +1,138 @@
+.manager-office {
+  position:relative;
+  width:100%;
+  min-width:0;
+  --blink:3.2s;
+  --office-scene:9s;
+  --office-step:.72s;
+  background:radial-gradient(ellipse closest-side,#167b813d,transparent 116%);
+}
+.manager-office > svg { width:100%; height:auto; overflow:visible; display:block }
+.manager-office[data-paused=true] svg * { animation-play-state:paused }
+.office-controls { position:absolute; top:0; right:0; display:flex; gap:4px }
+.office-controls button {
+  display:grid; place-items:center; width:34px; height:34px; border-radius:50%;
+  background:#061013d9; color:#bcd3d4; border:1px solid var(--line);
+}
+.office-controls button:hover { color:var(--accent); border-color:currentColor }
+.manager-office .toon-face { animation:none }
+.office-steam { animation:office-steam 3s linear infinite }
+@keyframes office-steam {
+  0%,100% { opacity:0 }
+  40% { opacity:.7 }
+  100% { transform:translate(4px,-18px) }
+}
+
+/* The two doors and the full crossing share the manager's nine-second take.
+   Delays offset opposite limbs without putting the action on separate timers. */
+.office-entrance { animation:office-enter var(--office-scene) ease-in-out infinite }
+.office-exit { animation:office-leave var(--office-scene) ease-in-out infinite }
+@keyframes office-enter {
+  0%,8%,30%,100% { transform:none }
+  12%,26% { transform:translateX(-116px) }
+}
+@keyframes office-leave {
+  0%,39%,64%,100% { transform:none }
+  43%,60% { transform:translateX(-116px) }
+}
+.office-walk { animation:office-cross var(--office-scene) linear infinite }
+@keyframes office-cross {
+  /* Step inward from the threshold, then cross the back tiles behind the chair. */
+  0%,12% { transform:translate(-46px,99px) scale(.86) }
+  19% { transform:translate(72px,99px) scale(.86) }
+  25% { transform:translate(179px,77px) scale(.8) }
+  42% { transform:translate(453px,77px) scale(.8) }
+  49% { transform:translate(570px,99px) scale(.86) }
+  60%,100% { transform:translate(752px,99px) scale(.86) }
+}
+.office-led { animation:office-led .54s steps(1) infinite }
+.office-rack:nth-child(4) .office-led { animation-delay:-.23s }
+@keyframes office-led { 50% { opacity:.22 } }
+.office-bob { animation:office-bob calc(var(--office-step) / 2) ease-in-out infinite }
+@keyframes office-bob { 0%,100% { transform:translateY(7px) } 50% { transform:translateY(-2px) } }
+.office-thigh { animation:office-thigh var(--office-step) linear infinite }
+.office-knee { transform-origin:0 34px; animation:office-knee var(--office-step) linear infinite }
+.office-shoe { transform-origin:0 63px; animation:office-shoe var(--office-step) linear infinite }
+.office-back, .office-back :is(.office-knee,.office-shoe) { animation-delay:calc(var(--office-step) / -2) }
+@keyframes office-thigh {
+  0%,100% { transform:rotate(-28deg) }
+  50% { transform:rotate(24deg) }
+  76% { transform:rotate(-19deg) }
+  90% { transform:rotate(-36deg) }
+}
+@keyframes office-knee {
+  0%,100% { transform:none }
+  50% { transform:rotate(5deg) }
+  66% { transform:rotate(54deg) }
+  77% { transform:rotate(46deg) }
+  90% { transform:rotate(20deg) }
+}
+@keyframes office-shoe {
+  0%,100% { transform:rotate(27deg) }
+  50% { transform:rotate(-26deg) }
+  70% { transform:rotate(-14deg) }
+  90% { transform:rotate(18deg) }
+}
+.office-stride { transform-origin:25px 96px; animation:office-stride var(--office-step) ease-in-out infinite }
+@keyframes office-stride {
+  0%,100% { transform:rotate(25deg) }
+  50% { transform:rotate(-29deg) }
+}
+
+.office-look { transform-origin:320px 115px; animation:office-glance var(--office-scene) ease-in-out infinite }
+@keyframes office-glance {
+  0%,15%,85%,100% { transform:translateY(4px) rotate(2deg) }
+  19%,24% { transform:translate(-8px,-1px) rotate(-12deg) scaleX(.92) }
+  34% { transform:translateY(5px) rotate(-1deg) }
+  46%,55% { transform:translateX(9px) rotate(13deg) scaleX(.9) }
+  61%,65% { transform:translateX(-7px) rotate(-14deg) scaleX(.93) }
+  69%,71% { transform:translateX(5px) rotate(8deg) }
+  75%,80% { transform:translateY(-1px) rotate(-6deg) }
+}
+.office-puzzled { transform-origin:110px 119px; animation:office-surprise var(--office-scene) steps(1) infinite }
+.office-focus { animation:office-focus var(--office-scene) steps(1) infinite }
+/* The puzzled drawing looks left. The eyes follow Seif, then check both doors. */
+@keyframes office-surprise {
+  0%,82%,100% { opacity:0 }
+  17%,57%,73% { opacity:1; transform:none }
+  34%,67% { transform:scaleX(-1) }
+}
+@keyframes office-focus { 0%,82%,100% { opacity:1 } 17% { opacity:0 } }
+.office-question { transform-origin:365px 78px; animation:office-question var(--office-scene) ease-out infinite }
+@keyframes office-question {
+  0%,55%,83%,100% { transform:scale(0); opacity:0 }
+  59%,73% { transform:scale(1.14) rotate(7deg); opacity:1 }
+  63%,79% { transform:scale(1) rotate(-5deg); opacity:1 }
+}
+.office-type,.office-elbow { transform-origin:69px 183px }
+.office-type { animation:office-type var(--office-scene) ease-in-out infinite }
+.office-other-hand { animation-delay:-.18s }
+@keyframes office-type {
+  0%,4%,8%,12%,16%,82%,86%,90%,94%,98%,100% { transform:none }
+  2%,6%,10%,14%,84%,88%,92%,96% { transform:rotate(20deg) }
+}
+.office-sleeve { transform-origin:81px 183px; animation:office-reach var(--office-scene) ease-in-out infinite }
+@keyframes office-reach {
+  0%,68%,84%,100% { transform:scaleX(.49) }
+  71%,81% { transform:none }
+}
+.office-elbow { animation:office-shrug var(--office-scene) ease-in-out infinite }
+@keyframes office-shrug {
+  0%,68%,84%,100% { transform:none }
+  73% { transform:rotate(129deg) }
+  75%,80% { transform:rotate(116deg) }
+}
+.office-palm { animation:office-palm var(--office-scene) steps(1) infinite }
+.office-fingers { animation:office-fingers var(--office-scene) steps(1) infinite }
+@keyframes office-palm { 0%,82%,100% { opacity:0 } 70% { opacity:1 } }
+@keyframes office-fingers { 0%,82%,100% { opacity:1 } 70% { opacity:0 } }
+
+@media (prefers-reduced-motion:reduce) {
+  .office-controls,.office-focus,.office-palm { display:none }
+  .office-entrance { transform:translateX(-116px) }
+  .office-walk { transform:translate(174px,77px) scale(.8) }
+  .office-thigh { transform:rotate(-16deg) }
+  .office-back { transform:rotate(16deg) }
+  .office-sleeve { transform:scaleX(.49) }
+  .office-look { transform:translateX(-7px) rotate(-10deg) }
+}
